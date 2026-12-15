@@ -999,17 +999,35 @@ class InfraRepository {
   // Expenses
   // --------------------------------------------------------------------------
   Future<List<ProjectExpense>> fetchExpenses(String projectId) async {
-    final rows = await _client
-        .from('project_expenses')
-        .select()
-        .eq('project_id', projectId)
-        .isFilter('deleted_at', null)
-        .order('expense_date', ascending: false);
-    return rows
-        .map<ProjectExpense>(
-          (r) => _expenseFromRow(Map<String, dynamic>.from(r)),
-        )
-        .toList();
+    // A single PostgREST response can truncate older dates. Use the returned
+    // count and a unique tie-breaker even when a page ends mid-day.
+    const pageSize = 1000;
+    final expenses = <String, ProjectExpense>{};
+    var offset = 0;
+    while (true) {
+      final page = await _client
+          .from('project_expenses')
+          .select()
+          .eq('project_id', projectId)
+          .isFilter('deleted_at', null)
+          .order('expense_date', ascending: false)
+          .order('id')
+          .range(offset, offset + pageSize - 1)
+          .count(CountOption.exact);
+      for (final row in page.data) {
+        final expense = _expenseFromRow(row);
+        expenses[expense.id] = expense;
+      }
+      offset += page.data.length;
+      if (offset >= page.count || page.data.isEmpty) {
+        if (expenses.length != page.count) {
+          throw StateError(
+            'Expense history changed while loading. Please refresh.',
+          );
+        }
+        return expenses.values.toList();
+      }
+    }
   }
 
   Future<void> addExpense({

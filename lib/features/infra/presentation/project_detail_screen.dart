@@ -17,6 +17,7 @@ import '../../../shared/models/infra_models.dart';
 import '../data/infra_report_service.dart';
 import '../domain/expense_search.dart';
 import 'infra_forms.dart';
+import 'widgets/expense_calendar_tab.dart';
 import 'widgets/project_expense_category_group.dart';
 
 class ProjectDetailScreen extends ConsumerWidget {
@@ -31,7 +32,7 @@ class ProjectDetailScreen extends ConsumerWidget {
   final InfraProject? initialProject;
 
   /// Which tab to open first (0=Overview, 1=Investors, 2=Government Funds,
-  /// 3=Expenses, 4=Reports). Defaults to Overview.
+  /// 3=Expenses, 4=Reports, 5=Expense Calendar). Defaults to Overview.
   final int initialTabIndex;
 
   @override
@@ -56,8 +57,8 @@ class ProjectDetailScreen extends ConsumerWidget {
     }
 
     return DefaultTabController(
-      length: 5,
-      initialIndex: initialTabIndex.clamp(0, 4),
+      length: 6,
+      initialIndex: initialTabIndex.clamp(0, 5),
       child: Scaffold(
         backgroundColor: InfraColors.background,
         appBar: AppBar(
@@ -105,6 +106,7 @@ class ProjectDetailScreen extends ConsumerWidget {
               Tab(text: 'Government Funds'),
               Tab(text: 'Expenses'),
               Tab(text: 'Reports'),
+              Tab(text: 'Expense Calendar'),
             ],
           ),
         ),
@@ -115,6 +117,7 @@ class ProjectDetailScreen extends ConsumerWidget {
             _GovtFundsTab(project: project),
             _ExpensesTab(project: project),
             _ReportsTab(project: project),
+            ExpenseCalendarTab(key: ValueKey(project.id), project: project),
           ],
         ),
       ),

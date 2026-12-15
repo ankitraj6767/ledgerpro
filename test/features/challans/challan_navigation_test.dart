@@ -142,7 +142,7 @@ void main() {
   });
 
   group('project detail tabs are not degraded', () {
-    testWidgets('all five tabs including Reports are still present', (
+    testWidgets('Expense Calendar follows the five existing tabs', (
       tester,
     ) async {
       tester.view.devicePixelRatio = 1;
@@ -199,8 +199,9 @@ void main() {
         'Government Funds',
         'Expenses',
         'Reports',
+        'Expense Calendar',
       ]);
-      expect(labels.length, 5);
+      expect(labels.length, 6);
     });
   });
 }

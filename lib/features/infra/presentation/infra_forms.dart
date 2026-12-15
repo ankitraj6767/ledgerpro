@@ -255,9 +255,15 @@ class _ProjectFormScreenState extends ConsumerState<ProjectFormScreen> {
 // Add expense
 // ---------------------------------------------------------------------------
 class ExpenseFormScreen extends ConsumerStatefulWidget {
-  const ExpenseFormScreen({super.key, required this.project, this.expense});
+  const ExpenseFormScreen({
+    super.key,
+    required this.project,
+    this.expense,
+    this.initialDate,
+  });
 
   final InfraProject project;
+  final DateTime? initialDate;
   final ProjectExpense? expense;
 
   @override
@@ -283,7 +289,9 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
   void initState() {
     super.initState();
     final e = widget.expense;
-    if (e != null) {
+    if (e == null) {
+      _date = widget.initialDate ?? _date;
+    } else {
       _amount.text = (e.amountPaise / 100).toStringAsFixed(2);
       _vendor.text = e.vendorName ?? '';
       _billNumber.text = e.billNumber ?? '';

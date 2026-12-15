@@ -690,7 +690,7 @@ Coverage highlights:
   permission/session/timeout mapping; unrecognized Postgres text never leaked.
 - **Navigation regression** — bottom nav is `[Home, Projects, Expenses, Challan,
   Profile]`; "Reports" is gone from the nav; tablet rail and desktop sidebar;
-  **project detail still has all five tabs including Reports**; report route
+  **project detail retains the original five tabs and adds Expense Calendar after Reports**; report route
   constants preserved.
 - **Screen** — five-step render; project-mandatory validation; challan
   upper-casing; offline state; read-only preview; material-mismatch gate;

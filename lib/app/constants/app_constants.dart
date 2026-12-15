@@ -36,7 +36,8 @@ class AppRoutes {
   static const newProject = '/projects/new';
 
   /// Project detail route. Pass [tab] to open a specific tab directly
-  /// (0=Overview, 1=Investors, 2=Government Funds, 3=Expenses, 4=Reports).
+  /// (0=Overview, 1=Investors, 2=Government Funds, 3=Expenses, 4=Reports,
+  /// 5=Expense Calendar).
   static String projectDetail(String id, {int? tab}) =>
       tab == null ? '/projects/$id' : '/projects/$id?tab=$tab';
 
