@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/infra_theme.dart';
 import '../../../core/refresh/pull_to_refresh.dart';
+import '../../../core/richtext/note_suggestions.dart';
 import '../../../data/repositories/infra_repository.dart';
 import '../../../shared/components/infra_components.dart';
 import '../../../shared/models/infra_models.dart';
@@ -96,11 +97,14 @@ class _CustomerUsersScreenState extends ConsumerState<CustomerUsersScreen> {
                         keyboard: TextInputType.phone,
                       ),
                       const SizedBox(height: 12),
-                      _field(
-                        _notes,
-                        'Notes',
-                        Icons.notes_outlined,
-                        maxLines: 3,
+                      NoteSuggestions.plain(
+                        controller: _notes,
+                        child: _field(
+                          _notes,
+                          'Notes',
+                          Icons.notes_outlined,
+                          maxLines: 3,
+                        ),
                       ),
                       const SizedBox(height: 16),
                       SizedBox(
@@ -440,11 +444,14 @@ class _CustomerList extends ConsumerWidget {
                           keyboard: TextInputType.phone,
                         ),
                         const SizedBox(height: 12),
-                        _dialogField(
-                          notes,
-                          'Notes',
-                          Icons.notes_outlined,
-                          maxLines: 3,
+                        NoteSuggestions.plain(
+                          controller: notes,
+                          child: _dialogField(
+                            notes,
+                            'Notes',
+                            Icons.notes_outlined,
+                            maxLines: 3,
+                          ),
                         ),
                       ],
                     ),

@@ -7,6 +7,7 @@ import '../../../app/constants/app_constants.dart';
 import '../../../app/theme/infra_theme.dart';
 import '../../../core/money/money.dart';
 import '../../../core/refresh/pull_to_refresh.dart';
+import '../../../core/richtext/note_suggestions.dart';
 import '../../../core/richtext/rich_text_document.dart';
 import '../../../core/richtext/rich_text_view.dart';
 import '../../../data/repositories/infra_repository.dart';
@@ -1719,11 +1720,14 @@ class _InvestmentReturnFormScreenState
             (d) => setState(() => _date = d),
           ),
           const SizedBox(height: 12),
-          _returnTextField(
-            _notes,
-            'Notes',
-            Icons.notes_outlined,
-            maxLines: 3,
+          NoteSuggestions.plain(
+            controller: _notes,
+            child: _returnTextField(
+              _notes,
+              'Notes',
+              Icons.notes_outlined,
+              maxLines: 3,
+            ),
           ),
           const SizedBox(height: 18),
           FilledButton.icon(

@@ -4,6 +4,7 @@ import 'package:fleather/fleather.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'note_suggestions.dart';
 import 'rich_text_document.dart';
 
 /// A true WYSIWYG rich-text ("notes"/"description") editor.
@@ -149,34 +150,44 @@ class _RichTextEditorFieldState extends State<RichTextEditorField> {
               ],
             ),
           ),
-        FleatherField(
+        NoteSuggestions(
           controller: _fleather,
-          focusNode: _focusNode,
-          // Give the text region extra height and padding so the placeholder /
-          // first line has clear breathing room above the formatting toolbar
-          // (previously they sat cramped together).
-          minHeight: widget.minLines * 28.0 + 16,
-          maxHeight: 380,
-          padding: const EdgeInsets.fromLTRB(12, 14, 12, 16),
-          onLaunchUrl: _openLink,
-          decoration: InputDecoration(
-            hintText: widget.hintText,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            contentPadding: EdgeInsets.zero,
+          readValue: () => _fleather.plainTextEditingValue,
+          insert: (offset, suffix) => _fleather.replaceText(
+            offset,
+            0,
+            suffix,
+            selection: TextSelection.collapsed(offset: offset + suffix.length),
           ),
-          toolbar: FleatherToolbar.basic(
+          child: FleatherField(
             controller: _fleather,
-            // Keep a focused, "basic HTML"-style toolbar; hide the advanced
-            // buttons that don't apply to simple notes.
-            hideBackgroundColor: true,
-            hideForegroundColor: true,
-            hideListChecks: true,
-            hideCodeBlock: true,
-            hideHorizontalRule: true,
-            hideDirection: true,
-            hideAlignment: true,
+            focusNode: _focusNode,
+            // Give the text region extra height and padding so the placeholder /
+            // first line has clear breathing room above the formatting toolbar
+            // (previously they sat cramped together).
+            minHeight: widget.minLines * 28.0 + 16,
+            maxHeight: 380,
+            padding: const EdgeInsets.fromLTRB(12, 14, 12, 16),
+            onLaunchUrl: _openLink,
+            decoration: InputDecoration(
+              hintText: widget.hintText,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              contentPadding: EdgeInsets.zero,
+            ),
+            toolbar: FleatherToolbar.basic(
+              controller: _fleather,
+              // Keep a focused, "basic HTML"-style toolbar; hide the advanced
+              // buttons that don't apply to simple notes.
+              hideBackgroundColor: true,
+              hideForegroundColor: true,
+              hideListChecks: true,
+              hideCodeBlock: true,
+              hideHorizontalRule: true,
+              hideDirection: true,
+              hideAlignment: true,
+            ),
           ),
         ),
       ],
