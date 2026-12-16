@@ -227,6 +227,8 @@ class _ChallanDetailScreenState extends ConsumerState<ChallanDetailScreen> {
                 _row('Challan number', challan.challanNumber),
                 _row('UID number', challan.uidNumber ?? '—'),
                 _row('Challan date', _formatIst(challan.challanDate)),
+                if (challan.isPortalCaptured)
+                  _row('Uploaded to app', _formatIst(challan.createdAt)),
                 _row('Valid until', _formatIst(challan.validUntil)),
                 _row('Mineral (portal)', challan.portalMineralName),
                 _row('Quantity', challan.quantityLabel),
@@ -291,7 +293,8 @@ class _ChallanDetailScreenState extends ConsumerState<ChallanDetailScreen> {
                 ),
                 _row('Method', challan.verificationMethod.label),
                 _row('Captured at', _formatLocal(challan.capturedAt)),
-                _row('Saved at', _formatLocal(challan.createdAt)),
+                if (!challan.isPortalCaptured)
+                  _row('Saved at', _formatLocal(challan.createdAt)),
                 if (challan.portalResponseHash != null)
                   _row(
                     'Response hash',

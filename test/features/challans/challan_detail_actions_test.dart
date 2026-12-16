@@ -67,6 +67,23 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets(
+    'portal detail keeps the challan and upload timestamps separate',
+    (tester) async {
+      await pumpDetail(
+        tester,
+        record: challan.copyWith(
+          challanDate: DateTime.utc(2026, 10, 6, 18, 30),
+          createdAt: DateTime.utc(2026, 12, 15, 18, 31),
+        ),
+      );
+      expect(find.text('07 Oct 2026 IST'), findsOneWidget);
+      expect(find.text('Uploaded to app'), findsOneWidget);
+      expect(find.text('16 Dec 2026, 12:01 AM IST'), findsOneWidget);
+      expect(find.text('Saved at'), findsNothing);
+    },
+  );
+
   testWidgets('the challan renders with a PDF download action', (tester) async {
     await pumpDetail(tester);
 

@@ -107,6 +107,39 @@ void main() {
     );
   }
 
+  test('upload time cannot change single or batch challan print content', () async {
+    final original = challan().copyWith(
+      challanDate: DateTime.utc(2026, 10, 6, 18, 30),
+      createdAt: DateTime.utc(2026, 12, 15, 18, 31),
+    );
+    for (final batch in [false, true]) {
+      Future<String> printContent(EPassChallan record) async {
+        final file = batch
+            ? await service.challansPdf(
+                organizationName: 'Org',
+                challans: [record, challan(challanNumber: '222')],
+              )
+            : await service.challanDetailPdf(
+                organizationName: 'Org',
+                challan: record,
+              );
+        // The PDF writer assigns a new document ID on every export. Compare
+        // all page objects and streams, excluding the generated trailer.
+        final pdf = latin1.decode(await file.readAsBytes());
+        final trailer = pdf.lastIndexOf('/ID[');
+        expect(trailer, greaterThan(pdf.lastIndexOf('/Type/Page')));
+        return pdf.substring(0, trailer);
+      }
+
+      final baseline = await printContent(original.copyWith(createdAt: null));
+      expect(await printContent(original), baseline);
+      expect(
+        await printContent(original.copyWith(challanDate: DateTime.utc(2025))),
+        isNot(baseline),
+      );
+    }
+  });
+
   group('challan detail PDF', () {
     test('writes a real PDF next to the other project reports', () async {
       final file = await service.challanDetailPdf(

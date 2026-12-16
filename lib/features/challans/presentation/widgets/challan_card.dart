@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../app/theme/infra_theme.dart';
+import '../../domain/challan_formatting.dart';
 import '../../domain/challan_models.dart';
 import '../../domain/challan_status.dart';
 import 'royalty_unmark_dialog.dart';
@@ -77,8 +77,6 @@ class _ChallanCardState extends State<ChallanCard> {
     }
   }
 
-  static final _dayFormat = DateFormat('dd MMM yyyy');
-
   @override
   Widget build(BuildContext context) {
     final challan = widget.challan;
@@ -133,7 +131,36 @@ class _ChallanCardState extends State<ChallanCard> {
                     ],
                   ),
                   const SizedBox(height: 5),
-                  ChallanStatusBadge(status: challan.verificationStatus),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 12,
+                    runSpacing: 6,
+                    children: [
+                      ChallanStatusBadge(status: challan.verificationStatus),
+                      if (challan.isPortalCaptured && challan.createdAt != null)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.cloud_upload_outlined,
+                              size: 15,
+                              color: InfraColors.textSecondary,
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                'Uploaded ${ChallanDates.istDay(challan.createdAt)}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: InfraColors.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
                   const SizedBox(height: 14),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,11 +202,10 @@ class _ChallanCardState extends State<ChallanCard> {
                           for (final fact in [
                             _Fact(
                               icon: Icons.event_outlined,
-                              text: challan.challanDate == null
-                                  ? 'No date'
-                                  : _dayFormat.format(
-                                      _toIst(challan.challanDate!),
-                                    ),
+                              text: ChallanDates.istDay(
+                                challan.challanDate,
+                                fallback: 'No date',
+                              ),
                             ),
                             _Fact(
                               icon: Icons.landscape_outlined,
@@ -294,7 +320,7 @@ class _ChallanCardState extends State<ChallanCard> {
                         ),
                         if (challan.royaltyPaidAt != null)
                           Text(
-                            _dayFormat.format(_toIst(challan.royaltyPaidAt!)),
+                            ChallanDates.istDay(challan.royaltyPaidAt),
                             style: const TextStyle(
                               fontSize: 11,
                               color: InfraColors.textSecondary,
@@ -311,9 +337,6 @@ class _ChallanCardState extends State<ChallanCard> {
       ),
     );
   }
-
-  static DateTime _toIst(DateTime value) =>
-      value.toUtc().add(const Duration(hours: 5, minutes: 30));
 }
 
 /// Verification status badge. Uses the module's explicit wording so a portal

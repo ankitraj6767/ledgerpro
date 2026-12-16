@@ -442,6 +442,37 @@ void main() {
       expect(find.text('Add Challan'), findsOneWidget);
     });
 
+    testWidgets(
+      'portal card distinguishes the original IST upload day from the portal date',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(320, 800);
+        addTearDown(tester.view.reset);
+        final record = challan().copyWith(
+          challanDate: DateTime.utc(2026, 10, 6, 18, 30),
+          capturedAt: DateTime.utc(2026, 12, 15, 18, 28),
+          createdAt: DateTime.utc(2026, 12, 15, 18, 31),
+          updatedAt: DateTime.utc(2026, 12, 19),
+        );
+        Future<void> show(EPassChallan item) => tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: ChallanCard(challan: item, onSelectionChanged: (_) {}),
+              ),
+            ),
+          ),
+        );
+        await show(record);
+        expect(find.text('07 Oct 2026'), findsOneWidget);
+        expect(find.text('Uploaded 16 Dec 2026'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await show(record.copyWith(createdAt: null));
+        expect(find.textContaining('Uploaded'), findsNothing);
+        expect(find.text('07 Oct 2026'), findsOneWidget);
+      },
+    );
+
     testWidgets('saved challans render with status and capture method', (
       tester,
     ) async {
@@ -463,6 +494,7 @@ void main() {
       expect(find.text('Portal captured'), findsOneWidget);
       expect(find.text('Manual'), findsOneWidget);
       expect(find.text('Portal (human verified)'), findsOneWidget);
+      expect(find.text('Uploaded 12 May 2026'), findsOneWidget);
       expect(find.text('Manual entry'), findsOneWidget);
       expect(find.text('Royalty pending'), findsNWidgets(2));
       expect(find.text('Highway Package 3'), findsWidgets);
