@@ -128,9 +128,11 @@ jobs:
           fi
           version="${version#v}"
 
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "build=$pubspec_build" >> "$GITHUB_OUTPUT"
-          echo "artifact=LedgerPro-Android-v$version.apk" >> "$GITHUB_OUTPUT"
+          {
+            echo "version=$version"
+            echo "build=$pubspec_build"
+            echo "artifact=LedgerPro-Android-v$version.apk"
+          } >> "$GITHUB_OUTPUT"
           echo "Resolved version=$version build=$pubspec_build"
 
       - name: Configure release signing
@@ -156,6 +158,11 @@ jobs:
           EOF
           echo "signed=true" >> "$GITHUB_OUTPUT"
           echo "Release signing configured."
+
+      - name: Configure Flutter plugin repositories
+        run: |
+          install -Dm644 android/gradle/flutter-plugin-repositories.init.gradle \
+            "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/flutter-plugin-repositories.init.gradle"
 
       - name: Build release APK
         env:

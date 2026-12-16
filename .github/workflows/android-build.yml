@@ -44,6 +44,11 @@ jobs:
       - name: Test
         run: flutter test
 
+      - name: Configure Flutter plugin repositories
+        run: |
+          install -Dm644 android/gradle/flutter-plugin-repositories.init.gradle \
+            "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/flutter-plugin-repositories.init.gradle"
+
       - name: Build release APK
         env:
           # Non-sensitive Supabase client config (public publishable key only).

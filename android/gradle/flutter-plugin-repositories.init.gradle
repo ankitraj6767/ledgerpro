@@ -1,0 +1,12 @@
+// Flutter's included Gradle build resolves its own plugin classpath independently
+// of android/settings.gradle.kts. Fetch Kotlin artifacts directly from Central
+// instead of relying on the Gradle Plugin Portal's Maven redirects.
+gradle.beforeSettings { settings ->
+    def dir = settings.settingsDir
+    if (dir.name == 'gradle' && dir.parentFile?.name == 'flutter_tools') {
+        settings.pluginManagement.repositories {
+            mavenCentral()
+            gradlePluginPortal()
+        }
+    }
+}
