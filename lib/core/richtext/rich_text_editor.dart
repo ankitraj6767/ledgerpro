@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:fleather/fleather.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'note_history.dart';
 import 'note_suggestions.dart';
 import 'rich_text_document.dart';
 
@@ -21,6 +23,7 @@ class RichTextEditorField extends StatefulWidget {
   const RichTextEditorField({
     super.key,
     required this.controller,
+    this.history,
     this.label,
     this.hintText = 'Write here…',
     this.icon,
@@ -30,6 +33,7 @@ class RichTextEditorField extends StatefulWidget {
   /// Plain [TextEditingController] whose `.text` holds the stored value
   /// (Delta JSON, or legacy plain text / markdown when first opened).
   final TextEditingController controller;
+  final NoteHistory? history;
   final String? label;
   final String hintText;
   final IconData? icon;
@@ -112,6 +116,31 @@ class _RichTextEditorFieldState extends State<RichTextEditorField> {
     }
   }
 
+  void _insertSuggestion(int offset, String suffix) {
+    // Fleather keeps the keyboard's composing range outside its controller.
+    // End it on explicit acceptance so a later autocorrect cannot rewrite
+    // the prefix of the completed note.
+    final editor = _editorKey.currentState;
+    if (editor is RawEditorState && editor.hasConnection) {
+      final remote = editor.currentTextEditingValue;
+      if (remote != null && !remote.composing.isCollapsed) {
+        editor.updateEditingValueWithDeltas([
+          TextEditingDeltaNonTextUpdate(
+            oldText: _fleather.document.toPlainText(),
+            selection: _fleather.selection,
+            composing: TextRange.empty,
+          ),
+        ]);
+      }
+    }
+    _fleather.replaceText(
+      offset,
+      0,
+      suffix,
+      selection: TextSelection.collapsed(offset: offset + suffix.length),
+    );
+  }
+
   Future<void> _openLink(String? url) async {
     if (url == null || url.trim().isEmpty) return;
     final parsed = Uri.tryParse(url.trim());
@@ -152,6 +181,7 @@ class _RichTextEditorFieldState extends State<RichTextEditorField> {
             ),
           ),
         NoteSuggestions(
+          history: widget.history,
           controller: _fleather,
           readValue: () => _fleather.plainTextEditingValue,
           caretRect: (overlay) {
@@ -164,12 +194,7 @@ class _RichTextEditorFieldState extends State<RichTextEditorField> {
               editor.getLocalRectForCaret(_fleather.selection.extent),
             );
           },
-          insert: (offset, suffix) => _fleather.replaceText(
-            offset,
-            0,
-            suffix,
-            selection: TextSelection.collapsed(offset: offset + suffix.length),
-          ),
+          insert: _insertSuggestion,
           child: FleatherField(
             editorKey: _editorKey,
             controller: _fleather,

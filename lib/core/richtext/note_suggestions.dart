@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'note_history.dart';
+
 /// Completes only the suffix, leaving existing text and inline styles intact.
 class NoteSuggestions extends StatelessWidget {
   const NoteSuggestions({
@@ -10,6 +12,7 @@ class NoteSuggestions extends StatelessWidget {
     required this.readValue,
     required this.insert,
     this.caretRect,
+    this.history,
     required this.child,
   });
 
@@ -30,6 +33,7 @@ class NoteSuggestions extends StatelessWidget {
   );
 
   final Rect? Function(RenderObject overlay)? caretRect;
+  final NoteHistory? history;
   final Listenable controller;
   final TextEditingValue Function() readValue;
   final void Function(int offset, String suffix) insert;
@@ -47,10 +51,13 @@ class NoteSuggestions extends StatelessWidget {
     return index;
   }
 
-  static final _prefix = RegExp(r'(?:^|[\s(,;:])([a-zA-Z]{2,})$');
+  static final _prefix = RegExp(
+    r'(?:^|[\s(,;:])([\p{L}\p{M}\p{N}]+)$',
+    unicode: true,
+  );
   static final _boundary = RegExp(r'[\s.,!?;:)]');
 
-  static String _currentPrefix(TextEditingValue value) {
+  static String _currentLine(TextEditingValue value) {
     final selection = value.selection;
     final end = selection.extentOffset;
     if (!selection.isValid ||
@@ -60,14 +67,16 @@ class NoteSuggestions extends StatelessWidget {
         (end < value.text.length && !_boundary.hasMatch(value.text[end]))) {
       return '';
     }
-    return _prefix.firstMatch(value.text.substring(0, end))?.group(1) ?? '';
+    if (end == 0) return '';
+    final start = value.text.lastIndexOf('\n', end - 1) + 1;
+    return value.text.substring(start, end).trimLeft();
   }
 
   static List<String> _suffixes(
     String prefix,
     Map<String, List<String>>? index,
   ) {
-    if (prefix.isEmpty || index == null) return const [];
+    if (prefix.length < 2 || index == null) return const [];
     final lower = prefix.toLowerCase();
     final uppercase = prefix == prefix.toUpperCase();
     final words = index[lower.substring(0, 2)] ?? const <String>[];
@@ -83,13 +92,20 @@ class NoteSuggestions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.windows) return child;
+    final windows = defaultTargetPlatform == TargetPlatform.windows;
+    final mobile =
+        defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS;
+    if (kIsWeb || (!windows && !(mobile && history != null))) return child;
     return Focus(
       canRequestFocus: false,
       child: FutureBuilder(
-        future: DefaultAssetBundle.of(
-          context,
-        ).loadStructuredBinaryData('assets/notes/english.txt', _indexWords),
+        future: windows
+            ? DefaultAssetBundle.of(context).loadStructuredBinaryData(
+                'assets/notes/english.txt',
+                _indexWords,
+              )
+            : null,
         builder: (context, snapshot) {
           final index = snapshot.data;
           final focused = Focus.of(context).hasFocus;
@@ -98,8 +114,18 @@ class NoteSuggestions extends StatelessWidget {
             child: child,
             builder: (context, field) {
               final value = readValue();
-              final prefix = focused ? _currentPrefix(value) : '';
-              final suffixes = _suffixes(prefix, index);
+              final line = focused ? _currentLine(value) : '';
+              final word = _prefix.firstMatch(line)?.group(1) ?? '';
+              var prefix = line;
+              var matches = history?.suffixes(line) ?? const <String>[];
+              // A saved phrase can also start at the current word in a sentence.
+              if (matches.isEmpty && word != line) {
+                prefix = word;
+                matches = history?.suffixes(word) ?? const <String>[];
+              }
+              final suffixes = matches.isNotEmpty
+                  ? matches
+                  : _suffixes(word, index);
               void accept(int i) {
                 if (readValue() == value) {
                   insert(value.selection.extentOffset, suffixes[i]);
@@ -111,9 +137,11 @@ class NoteSuggestions extends StatelessWidget {
                 caretRect: caretRect,
                 suggestions: suffixes.isEmpty
                     ? null
-                    : _strip(prefix, suffixes, accept),
+                    : matches.isNotEmpty
+                    ? _historyList(prefix, matches, accept, windows)
+                    : _strip(word, suffixes, accept),
                 bindings: {
-                  for (var i = 0; i < suffixes.length; i++)
+                  for (var i = 0; i < suffixes.length && i < _keys.length; i++)
                     SingleActivator(_keys[i], alt: true): () => accept(i),
                 },
                 child: field!,
@@ -121,6 +149,44 @@ class NoteSuggestions extends StatelessWidget {
             },
           );
         },
+      ),
+    );
+  }
+
+  Widget _historyList(
+    String prefix,
+    List<String> matches,
+    ValueChanged<int> accept,
+    bool windows,
+  ) {
+    return TextFieldTapRegion(
+      child: ExcludeFocus(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 156),
+          child: ListView.builder(
+            key: ValueKey(prefix),
+            primary: false,
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            itemCount: matches.length,
+            itemBuilder: (context, i) {
+              final phrase = prefix + matches[i];
+              return ListTile(
+                dense: true,
+                leading: const Icon(Icons.history, size: 20),
+                title: Text(
+                  phrase,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: windows && i < _keys.length
+                    ? Text('Alt+${i + 1}')
+                    : null,
+                onTap: () => accept(i),
+              );
+            },
+          ),
+        ),
       ),
     );
   }
@@ -238,11 +304,15 @@ class _SuggestionHostState extends State<_SuggestionHost> {
           );
           final overlay = Overlay.of(context).context.findRenderObject()!;
           final anchor = widget.caretRect?.call(overlay) ?? field;
-          if (!anchor.overlaps(Offset.zero & info.overlaySize)) {
+          final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+          final visibleHeight = info.overlaySize.height - keyboard;
+          if (!anchor.overlaps(
+            Rect.fromLTWH(0, 0, info.overlaySize.width, visibleHeight),
+          )) {
             return const SizedBox.shrink();
           }
           return CustomSingleChildLayout(
-            delegate: _PopupPosition(anchor),
+            delegate: _PopupPosition(anchor, visibleHeight),
             child: Material(
               elevation: 6,
               color: Theme.of(context).colorScheme.surface,
@@ -263,20 +333,27 @@ class _SuggestionHostState extends State<_SuggestionHost> {
 }
 
 class _PopupPosition extends SingleChildLayoutDelegate {
-  const _PopupPosition(this.anchor);
+  const _PopupPosition(this.anchor, this.visibleHeight);
+  final double visibleHeight;
   final Rect anchor;
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
       BoxConstraints.tightFor(
         width: (constraints.maxWidth - 16).clamp(0.0, 360.0),
+      ).copyWith(
+        maxHeight:
+            (anchor.top > visibleHeight - anchor.bottom
+                    ? anchor.top - 14
+                    : visibleHeight - anchor.bottom - 14)
+                .clamp(0.0, double.infinity),
       );
 
   @override
   Offset getPositionForChild(Size size, Size childSize) {
     final below = anchor.bottom + 6;
     final above = anchor.top - childSize.height - 6;
-    final top = below + childSize.height <= size.height - 8 ? below : above;
+    final top = below + childSize.height <= visibleHeight - 8 ? below : above;
     return Offset(
       (anchor.left - 12).clamp(
         8.0,
@@ -284,12 +361,13 @@ class _PopupPosition extends SingleChildLayoutDelegate {
       ),
       top.clamp(
         0.0,
-        (size.height - childSize.height).clamp(0.0, double.infinity),
+        (visibleHeight - childSize.height).clamp(0.0, double.infinity),
       ),
     );
   }
 
   @override
   bool shouldRelayout(_PopupPosition oldDelegate) =>
-      anchor != oldDelegate.anchor;
+      anchor != oldDelegate.anchor ||
+      visibleHeight != oldDelegate.visibleHeight;
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/richtext/note_history.dart';
 import '../../../core/richtext/rich_text_editor.dart';
 import '../../../data/repositories/infra_repository.dart';
 import '../../../shared/models/infra_models.dart';
@@ -254,6 +255,20 @@ class _ProjectFormScreenState extends ConsumerState<ProjectFormScreen> {
 // ---------------------------------------------------------------------------
 // Add expense
 // ---------------------------------------------------------------------------
+// Rebuild only when the project's expenses change, never per keystroke.
+// Scope the index to the form so other projects and note fields cannot use it.
+final _expenseNoteHistory = Provider.autoDispose.family<NoteHistory, String>((
+  ref,
+  projectId,
+) {
+  final expenses = ref.watch(projectExpensesProvider(projectId)).value;
+  return NoteHistory(
+    (expenses ?? const <ProjectExpense>[])
+        .where((e) => e.projectId == projectId && e.deletedAt == null)
+        .map((e) => e.notes),
+  );
+});
+
 class ExpenseFormScreen extends ConsumerStatefulWidget {
   const ExpenseFormScreen({
     super.key,
@@ -366,6 +381,7 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
           const SizedBox(height: 12),
           RichTextEditorField(
             controller: _notes,
+            history: ref.watch(_expenseNoteHistory(widget.project.id)),
             label: 'Notes',
             icon: Icons.notes_outlined,
           ),
