@@ -41,6 +41,7 @@ class RichTextEditorField extends StatefulWidget {
 
 class _RichTextEditorFieldState extends State<RichTextEditorField> {
   late final FleatherController _fleather;
+  final _editorKey = GlobalKey<EditorState>();
   final FocusNode _focusNode = FocusNode();
   String _lastEncoded = '';
 
@@ -153,6 +154,16 @@ class _RichTextEditorFieldState extends State<RichTextEditorField> {
         NoteSuggestions(
           controller: _fleather,
           readValue: () => _fleather.plainTextEditingValue,
+          caretRect: (overlay) {
+            final editor = _editorKey.currentState?.renderEditor;
+            if (editor == null || !editor.attached || !editor.hasSize) {
+              return null;
+            }
+            return MatrixUtils.transformRect(
+              editor.getTransformTo(overlay),
+              editor.getLocalRectForCaret(_fleather.selection.extent),
+            );
+          },
           insert: (offset, suffix) => _fleather.replaceText(
             offset,
             0,
@@ -160,6 +171,7 @@ class _RichTextEditorFieldState extends State<RichTextEditorField> {
             selection: TextSelection.collapsed(offset: offset + suffix.length),
           ),
           child: FleatherField(
+            editorKey: _editorKey,
             controller: _fleather,
             focusNode: _focusNode,
             // Give the text region extra height and padding so the placeholder /

@@ -9,6 +9,7 @@ class NoteSuggestions extends StatelessWidget {
     required this.controller,
     required this.readValue,
     required this.insert,
+    this.caretRect,
     required this.child,
   });
 
@@ -28,6 +29,7 @@ class NoteSuggestions extends StatelessWidget {
     child: child,
   );
 
+  final Rect? Function(RenderObject overlay)? caretRect;
   final Listenable controller;
   final TextEditingValue Function() readValue;
   final void Function(int offset, String suffix) insert;
@@ -104,18 +106,17 @@ class NoteSuggestions extends StatelessWidget {
                 }
               }
 
-              return CallbackShortcuts(
+              return _SuggestionHost(
+                value: value,
+                caretRect: caretRect,
+                suggestions: suffixes.isEmpty
+                    ? null
+                    : _strip(prefix, suffixes, accept),
                 bindings: {
                   for (var i = 0; i < suffixes.length; i++)
                     SingleActivator(_keys[i], alt: true): () => accept(i),
                 },
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    field!,
-                    if (suffixes.isNotEmpty) _strip(prefix, suffixes, accept),
-                  ],
-                ),
+                child: field!,
               );
             },
           );
@@ -161,4 +162,134 @@ class NoteSuggestions extends StatelessWidget {
     LogicalKeyboardKey.digit2,
     LogicalKeyboardKey.digit3,
   ];
+}
+
+/// Keep the editor in place as matches appear and disappear. Recalculate
+/// popup placement during layout so it follows scrolling and window resizing.
+class _SuggestionHost extends StatefulWidget {
+  const _SuggestionHost({
+    required this.value,
+    required this.caretRect,
+    required this.suggestions,
+    required this.bindings,
+    required this.child,
+  });
+  final TextEditingValue value;
+  final Rect? Function(RenderObject overlay)? caretRect;
+  final Widget? suggestions;
+  final Map<ShortcutActivator, VoidCallback> bindings;
+  final Widget child;
+
+  @override
+  State<_SuggestionHost> createState() => _SuggestionHostState();
+}
+
+class _SuggestionHostState extends State<_SuggestionHost> {
+  final _portal = OverlayPortalController();
+  bool _dismissed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.suggestions != null) _portal.show();
+  }
+
+  @override
+  void didUpdateWidget(_SuggestionHost oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.value != oldWidget.value || widget.suggestions == null) {
+      _dismissed = false;
+    }
+    if (_visible != _portal.isShowing) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _visible == _portal.isShowing) return;
+        if (_visible) {
+          _portal.show();
+        } else {
+          _portal.hide();
+        }
+      });
+    }
+  }
+
+  bool get _visible => widget.suggestions != null && !_dismissed;
+
+  void _dismiss() {
+    setState(() => _dismissed = true);
+    _portal.hide();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CallbackShortcuts(
+      bindings: {
+        if (_visible) ...{
+          ...widget.bindings,
+          const SingleActivator(LogicalKeyboardKey.escape): _dismiss,
+        },
+      },
+      child: OverlayPortal.overlayChildLayoutBuilder(
+        controller: _portal,
+        overlayChildBuilder: (context, info) {
+          if (!_visible) return const SizedBox.shrink();
+          final field = MatrixUtils.transformRect(
+            info.childPaintTransform,
+            Offset.zero & info.childSize,
+          );
+          final overlay = Overlay.of(context).context.findRenderObject()!;
+          final anchor = widget.caretRect?.call(overlay) ?? field;
+          if (!anchor.overlaps(Offset.zero & info.overlaySize)) {
+            return const SizedBox.shrink();
+          }
+          return CustomSingleChildLayout(
+            delegate: _PopupPosition(anchor),
+            child: Material(
+              elevation: 6,
+              color: Theme.of(context).colorScheme.surface,
+              shape: RoundedRectangleBorder(
+                side: BorderSide(
+                  color: Theme.of(context).colorScheme.outlineVariant,
+                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: widget.suggestions,
+            ),
+          );
+        },
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+class _PopupPosition extends SingleChildLayoutDelegate {
+  const _PopupPosition(this.anchor);
+  final Rect anchor;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      BoxConstraints.tightFor(
+        width: (constraints.maxWidth - 16).clamp(0.0, 360.0),
+      );
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    final below = anchor.bottom + 6;
+    final above = anchor.top - childSize.height - 6;
+    final top = below + childSize.height <= size.height - 8 ? below : above;
+    return Offset(
+      (anchor.left - 12).clamp(
+        8.0,
+        (size.width - childSize.width - 8).clamp(8.0, double.infinity),
+      ),
+      top.clamp(
+        0.0,
+        (size.height - childSize.height).clamp(0.0, double.infinity),
+      ),
+    );
+  }
+
+  @override
+  bool shouldRelayout(_PopupPosition oldDelegate) =>
+      anchor != oldDelegate.anchor;
 }
