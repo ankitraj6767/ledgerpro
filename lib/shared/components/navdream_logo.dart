@@ -31,7 +31,15 @@ class NavdreamLogo extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF020814),
         borderRadius: radius,
-        boxShadow: showShadow ? InfraShadows.raised : null,
+        boxShadow: showShadow
+            ? [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.26),
+                  blurRadius: 20,
+                  offset: const Offset(0, 10),
+                ),
+              ]
+            : null,
       ),
       foregroundDecoration: showBorder
           ? BoxDecoration(

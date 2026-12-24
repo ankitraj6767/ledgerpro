@@ -229,7 +229,7 @@ class _DesktopSidebar extends ConsumerWidget {
         ref.watch(cachedDashboardProvider)?.orgName ??
         AppConstants.appName;
     return Container(
-      width: 248,
+      width: 244,
       color: InfraColors.navy,
       child: SafeArea(
         child: Padding(
@@ -300,8 +300,8 @@ class _CommandBarState extends ConsumerState<_CommandBar> {
     return SafeArea(
       bottom: false,
       child: Container(
-        height: 68,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        height: 74,
+        padding: const EdgeInsets.symmetric(horizontal: 22),
         color: InfraColors.surface,
         child: Row(
           children: [

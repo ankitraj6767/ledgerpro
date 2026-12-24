@@ -93,7 +93,7 @@ class UpdateDialog extends ConsumerWidget {
             Expanded(
               child: Text(
                 title,
-                style: InfraType.section.copyWith(fontSize: 17),
+                style: const TextStyle(fontWeight: FontWeight.w900),
               ),
             ),
           ],

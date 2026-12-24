@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../app/theme/infra_theme.dart';
 import '../../../core/refresh/pull_to_refresh.dart';
 import '../../../data/repositories/infra_repository.dart';
 import '../../../shared/components/infra_components.dart';
@@ -59,32 +58,18 @@ class AuditLogsScreen extends ConsumerWidget {
             },
             child: ListView.builder(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: InfraSpacing.screen,
+            padding: const EdgeInsets.all(16),
             itemCount: logs.length,
             itemBuilder: (context, index) {
               final log = logs[index];
-              return Padding(
-                padding: const EdgeInsets.only(bottom: InfraSpacing.xs),
-                child: Card(
-                  child: ListTile(
-                    leading: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: InfraColors.navy.withValues(alpha: 0.08),
-                        borderRadius: InfraRadius.mdAll,
-                      ),
-                      child: const Icon(
-                        Icons.manage_search_outlined,
-                        color: InfraColors.navy,
-                      ),
-                    ),
-                    title: Text(
-                      '${log.action} · ${log.entityTable}',
-                      style: InfraType.cardTitle,
-                    ),
-                    subtitle: Text(dateFormat.format(log.createdAt.toLocal())),
+              return Card(
+                child: ListTile(
+                  leading: const Icon(Icons.manage_search_outlined),
+                  title: Text(
+                    '${log.action} · ${log.entityTable}',
+                    style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
+                  subtitle: Text(dateFormat.format(log.createdAt.toLocal())),
                 ),
               );
             },

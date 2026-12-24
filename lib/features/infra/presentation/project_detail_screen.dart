@@ -191,9 +191,15 @@ class _ProjectHeaderCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: InfraColors.surface,
-        borderRadius: InfraRadius.lgAll,
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: InfraColors.border),
-        boxShadow: InfraShadows.card,
+        boxShadow: [
+          BoxShadow(
+            color: InfraColors.navy.withValues(alpha: 0.07),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,7 +228,10 @@ class _ProjectHeaderCard extends StatelessWidget {
                       project.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: InfraType.section.copyWith(fontSize: 18),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 18,
+                      ),
                     ),
                     if (location.isNotEmpty)
                       Row(
@@ -343,13 +352,7 @@ class _OverviewTab extends ConsumerWidget {
                   ],
                 )
               : summaryError
-              ? ErrorStateView(
-                  message:
-                      'Could not load government funds: ${summaryAsync.error}',
-                  onRetry: () => ref.invalidate(
-                    projectFinancialSummaryProvider(project.id),
-                  ),
-                )
+              ? Text('Error: ${summaryAsync.error}')
               : const Center(
                   child: Padding(
                     padding: EdgeInsets.all(8),
@@ -398,27 +401,8 @@ class _OverviewTab extends ConsumerWidget {
                   ],
                 )
               : summaryError
-              ? ErrorStateView(
-                  message:
-                      'Could not load financial summary: ${summaryAsync.error}',
-                  onRetry: () => ref.invalidate(
-                    projectFinancialSummaryProvider(project.id),
-                  ),
-                )
-              : const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Column(
-                    children: [
-                      SkeletonBox(height: 72, radius: 12),
-                      SizedBox(height: 12),
-                      SkeletonBox(height: 14),
-                      SizedBox(height: 8),
-                      SkeletonBox(height: 14),
-                      SizedBox(height: 8),
-                      SkeletonBox(height: 14),
-                    ],
-                  ),
-                ),
+              ? Text('Error: ${summaryAsync.error}')
+              : const SizedBox.shrink(),
         ),
         const SizedBox(height: 12),
         SectionCard(
@@ -429,11 +413,7 @@ class _OverviewTab extends ConsumerWidget {
                     ? const Text('No expenses recorded yet.')
                     : _expensesDonut(expenses))
               : expensesError
-              ? ErrorStateView(
-                  message: 'Could not load expenses: ${expensesAsync.error}',
-                  onRetry: () =>
-                      ref.invalidate(projectExpensesProvider(project.id)),
-                )
+              ? Text('Error: ${expensesAsync.error}')
               : const SizedBox(
                   height: 100,
                   child: Center(child: CircularProgressIndicator()),
@@ -491,8 +471,8 @@ class _OverviewTab extends ConsumerWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.end,
-              style: InfraType.amount.copyWith(
-                fontWeight: FontWeight.w700,
+              style: TextStyle(
+                fontWeight: FontWeight.w900,
                 color: color ?? InfraColors.textPrimary,
               ),
             ),
@@ -567,7 +547,11 @@ class _FundingHealthPanel extends StatelessWidget {
               Money.fromPaise(balance).formatInr(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: InfraType.balance.copyWith(color: balanceColor, fontSize: 22),
+              style: TextStyle(
+                color: balanceColor,
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+              ),
             ),
             const SizedBox(height: 4),
             const Text(
@@ -691,7 +675,10 @@ class _QuickActions extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Quick Actions', style: InfraType.section),
+            const Text(
+              'Quick Actions',
+              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
+            ),
             const SizedBox(height: 12),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -793,8 +780,15 @@ class _PremiumSearchField extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 0, 4, 0),
       decoration: BoxDecoration(
         color: InfraColors.surface,
-        borderRadius: InfraRadius.mdAll,
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: InfraColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: InfraColors.navy.withValues(alpha: 0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -805,25 +799,41 @@ class _PremiumSearchField extends StatelessWidget {
           ),
           const SizedBox(width: 9),
           Expanded(
-            child: TextField(
-              controller: controller,
-              onChanged: onChanged,
-              textInputAction: TextInputAction.search,
-              cursorColor: InfraColors.royalBlue,
-              decoration: InputDecoration(
-                hintText: hintText,
-                hintStyle: InfraType.caption,
-                isCollapsed: true,
-                filled: false,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                disabledBorder: InputBorder.none,
-                errorBorder: InputBorder.none,
-                focusedErrorBorder: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
+            child: MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(1.0)),
+              child: TextField(
+                controller: controller,
+                onChanged: onChanged,
+                textInputAction: TextInputAction.search,
+                cursorColor: InfraColors.royalBlue,
+                cursorHeight: 16,
+                decoration: InputDecoration(
+                  hintText: hintText,
+                  hintStyle: const TextStyle(
+                    color: InfraColors.textSecondary,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 11.5,
+                    height: 1.1,
+                  ),
+                  isCollapsed: true,
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  errorBorder: InputBorder.none,
+                  focusedErrorBorder: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
+                ),
+                style: const TextStyle(
+                  color: InfraColors.textPrimary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12.5,
+                  height: 1.1,
+                ),
               ),
-              style: InfraType.body.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
           if (isFiltering)
@@ -1082,8 +1092,7 @@ class _InvestorsTabState extends ConsumerState<_InvestorsTab> {
                                       permissions.canManageInvestments,
                                     ),
                                     leading: const CircleAvatar(
-                                      backgroundColor: InfraColors.gold
-                                          .withValues(alpha: 0.16),
+                                      backgroundColor: Color(0xFFFFF4D6),
                                       child: Icon(
                                         Icons.person,
                                         color: InfraColors.gold,
@@ -1302,7 +1311,7 @@ class _InvestorHistoryScreenState
                     _SummaryRow(
                       label: 'Total Returned',
                       paise: totalReturned,
-                      color: InfraColors.red,
+                      color: Colors.redAccent,
                     ),
                   ],
                   const Divider(color: Colors.white24, height: 20),
@@ -1359,7 +1368,7 @@ class _InvestorHistoryScreenState
           // Returns history
           Row(
             children: [
-              const Icon(Icons.trending_down, color: InfraColors.red, size: 20),
+              const Icon(Icons.trending_down, color: Colors.redAccent, size: 20),
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
@@ -1464,9 +1473,8 @@ class _SummaryRow extends StatelessWidget {
           Money.fromPaise(paise).formatInr(),
           style: TextStyle(
             color: color,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w900,
             fontSize: bold ? 16 : 14,
-            fontFeatures: InfraType.tabular,
           ),
         ),
       ],
@@ -1497,7 +1505,7 @@ class _InvestmentHistoryTile extends ConsumerWidget {
               _shareInvestmentPdf(context, ref, project, investment),
         ),
         leading: const CircleAvatar(
-          backgroundColor: InfraColors.green.withValues(alpha: 0.12),
+          backgroundColor: Color(0xFFE8F5E9),
           radius: 18,
           child: Icon(Icons.arrow_downward, color: InfraColors.green, size: 18),
         ),
@@ -1574,10 +1582,10 @@ class _ReturnHistoryTile extends ConsumerWidget {
               _shareReturnPdf(context, ref, project, returnEntry),
         ),
         leading: const CircleAvatar(
-          backgroundColor: InfraColors.red.withValues(alpha: 0.1),
+          backgroundColor: Color(0xFFFFEBEE),
           radius: 18,
           child:
-              Icon(Icons.arrow_upward, color: InfraColors.red, size: 18),
+              Icon(Icons.arrow_upward, color: Colors.redAccent, size: 18),
         ),
         title: Text(
           Money.fromPaise(returnEntry.amountPaise).formatInr(),
@@ -2847,7 +2855,7 @@ void _showReturnDetails(
   _showFinanceDetailsSheet(
     context,
     icon: Icons.trending_down,
-    accentColor: InfraColors.red,
+    accentColor: Colors.redAccent,
     title: investorName,
     subtitle: 'Investor return',
     amountLabel: 'Return amount',

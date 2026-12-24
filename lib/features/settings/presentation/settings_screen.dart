@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../app/theme/infra_theme.dart';
 import '../../../data/repositories/infra_repository.dart';
 import '../../../shared/components/infra_components.dart';
 import '../../../shared/widgets/access_denied_screen.dart';
@@ -47,9 +46,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       appBar: AppBar(title: const Text('Settings')),
       body: orgAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => ErrorStateView(
-          message: 'Could not load organization: $e',
-          onRetry: () => ref.invalidate(organizationProfileProvider),
+        error: (e, _) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.cloud_off_outlined, size: 44),
+                const SizedBox(height: 12),
+                Text(
+                  'Could not load organization: $e',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => ref.invalidate(organizationProfileProvider),
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Retry'),
+                ),
+              ],
+            ),
+          ),
         ),
         data: (org) {
           if (!_initialized) {
@@ -62,10 +79,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           return ResponsiveFormArea(
             maxWidth: 760,
             child: ListView(
-              padding: InfraSpacing.screen,
+              padding: const EdgeInsets.all(16),
               children: [
-                const Text('Organization profile', style: InfraType.section),
-                const SizedBox(height: InfraSpacing.sm),
+                const Text(
+                  'Organization profile',
+                  style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
+                ),
+                const SizedBox(height: 12),
                 if (_accountIdentifier() != null) ...[
                   _readOnlyField(
                     'Signed in as',

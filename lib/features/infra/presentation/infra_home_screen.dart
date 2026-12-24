@@ -59,16 +59,22 @@ class InfraHomeScreen extends ConsumerWidget {
               children: [
                 _HeroHeader(orgName: orgName),
                 Padding(
-                  padding: InfraSpacing.screen,
+                  padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _KpiRow(summary: summary),
-                      const SizedBox(height: InfraSpacing.lg),
+                      const SizedBox(height: 20),
                       Row(
                         children: [
                           const Expanded(
-                            child: Text('My Projects', style: InfraType.section),
+                            child: Text(
+                              'My Projects',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 18,
+                              ),
+                            ),
                           ),
                           if (permissions.canManageProjects)
                             FilledButton.icon(
@@ -86,7 +92,7 @@ class InfraHomeScreen extends ConsumerWidget {
                             ),
                         ],
                       ),
-                      const SizedBox(height: InfraSpacing.sm),
+                      const SizedBox(height: 12),
                       _ProjectsList(
                         projectsAsync: projectsAsync,
                         cachedProjects: cached?.projects,
@@ -134,7 +140,7 @@ class _DesktopDashboard extends StatelessWidget {
       body: RefreshIndicator(
         onRefresh: onRefresh,
         child: ListView(
-          padding: InfraSpacing.screenWide,
+          padding: const EdgeInsets.all(22),
           children: [
             Row(
               children: [
@@ -149,12 +155,15 @@ class _DesktopDashboard extends StatelessWidget {
                           name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: InfraType.display,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w900,
+                            fontSize: 26,
+                          ),
                         ),
-                      const SizedBox(height: InfraSpacing.xxs),
+                      const SizedBox(height: 4),
                       const Text(
                         'Finance and infrastructure operations',
-                        style: InfraType.supporting,
+                        style: TextStyle(color: InfraColors.textSecondary),
                       ),
                     ],
                   ),
@@ -167,62 +176,56 @@ class _DesktopDashboard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: InfraSpacing.lg),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final columns = constraints.maxWidth >= 1100
-                    ? 5
-                    : constraints.maxWidth >= 820
-                    ? 3
-                    : 2;
-                return GridView.count(
-                  crossAxisCount: columns,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  crossAxisSpacing: InfraSpacing.sm,
-                  mainAxisSpacing: InfraSpacing.sm,
-                  childAspectRatio: columns == 5 ? 1.55 : 1.7,
-                  children: summaryData == null
-                      ? List.generate(
-                          5,
-                          (_) => const KpiCardSkeleton(radius: 16),
-                        )
-                      : [
-                          _DesktopKpi(
-                            label: 'Total Projects',
-                            value: '${summaryData.totalProjects}',
-                            icon: Icons.business_outlined,
-                            color: InfraColors.royalBlue,
-                          ),
-                          _DesktopKpi(
-                            label: 'Active',
-                            value: '${summaryData.activeProjects}',
-                            icon: Icons.construction_outlined,
-                            color: InfraColors.green,
-                          ),
-                          _MoneyKpi(
-                            label: 'Net Investments',
-                            paise: summaryData.totalInvestmentPaise,
-                            icon: Icons.savings_outlined,
-                            color: InfraColors.gold,
-                          ),
-                          _MoneyKpi(
-                            label: 'Expenses',
-                            paise: summaryData.totalExpensePaise,
-                            icon: Icons.receipt_long_outlined,
-                            color: InfraColors.red,
-                          ),
-                          _MoneyKpi(
-                            label: 'Govt Pending',
-                            paise: summaryData.pendingGovtFundsPaise,
-                            icon: Icons.pending_actions_outlined,
-                            color: InfraColors.orange,
-                          ),
-                        ],
-                );
-              },
+            const SizedBox(height: 20),
+            GridView.count(
+              crossAxisCount: 5,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 1.55,
+              children: summaryData == null
+                  ? const [
+                      KpiCardSkeleton(radius: 8),
+                      KpiCardSkeleton(radius: 8),
+                      KpiCardSkeleton(radius: 8),
+                      KpiCardSkeleton(radius: 8),
+                      KpiCardSkeleton(radius: 8),
+                    ]
+                  : [
+                      _DesktopKpi(
+                        label: 'Total Projects',
+                        value: '${summaryData.totalProjects}',
+                        icon: Icons.business_outlined,
+                        color: InfraColors.royalBlue,
+                      ),
+                      _DesktopKpi(
+                        label: 'Active',
+                        value: '${summaryData.activeProjects}',
+                        icon: Icons.construction_outlined,
+                        color: InfraColors.green,
+                      ),
+                      _MoneyKpi(
+                        label: 'Net Investments',
+                        paise: summaryData.totalInvestmentPaise,
+                        icon: Icons.savings_outlined,
+                        color: InfraColors.gold,
+                      ),
+                      _MoneyKpi(
+                        label: 'Expenses',
+                        paise: summaryData.totalExpensePaise,
+                        icon: Icons.receipt_long_outlined,
+                        color: InfraColors.red,
+                      ),
+                      _MoneyKpi(
+                        label: 'Govt Pending',
+                        paise: summaryData.pendingGovtFundsPaise,
+                        icon: Icons.pending_actions_outlined,
+                        color: InfraColors.orange,
+                      ),
+                    ],
             ),
-            const SizedBox(height: InfraSpacing.md),
+            const SizedBox(height: 18),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -246,7 +249,7 @@ class _DesktopDashboard extends StatelessWidget {
                           ),
                   ),
                 ),
-                const SizedBox(width: InfraSpacing.md),
+                const SizedBox(width: 14),
                 Expanded(
                   flex: 2,
                   child: _DashboardPanel(
@@ -299,10 +302,10 @@ class _DashboardPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: InfraSpacing.card,
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: InfraColors.surface,
-        borderRadius: InfraRadius.lgAll,
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: InfraColors.border),
       ),
       child: Column(
@@ -311,11 +314,19 @@ class _DashboardPanel extends StatelessWidget {
           Row(
             children: [
               Icon(icon, size: 18, color: InfraColors.navy),
-              const SizedBox(width: InfraSpacing.xs),
-              Expanded(child: Text(title, style: InfraType.section)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: InfraSpacing.md),
+          const SizedBox(height: 14),
           child,
         ],
       ),
@@ -331,7 +342,6 @@ class _ProjectSummaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: InfraRadius.mdAll,
       onTap: () =>
           context.push(AppRoutes.projectDetail(project.id), extra: project),
       child: Padding(
@@ -347,14 +357,17 @@ class _ProjectSummaryRow extends StatelessWidget {
                     project.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: InfraType.cardTitle,
+                    style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'Estimated ${Money.fromPaise(project.totalEstimatedCostPaise).formatCompactInr()} · Expenses ${Money.fromPaise(project.totalExpensePaise).formatCompactInr()}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: InfraType.metadata,
+                    style: const TextStyle(
+                      color: InfraColors.textSecondary,
+                      fontSize: 11,
+                    ),
                   ),
                 ],
               ),
@@ -365,13 +378,19 @@ class _ProjectSummaryRow extends StatelessWidget {
                 percent: project.financialProgressPercent,
               ),
             ),
-            const SizedBox(width: InfraSpacing.sm),
+            const SizedBox(width: 12),
             SizedBox(
               width: 116,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Text('Net Invested', style: InfraType.metadata),
+                  const Text(
+                    'Net Invested',
+                    style: TextStyle(
+                      color: InfraColors.textSecondary,
+                      fontSize: 10,
+                    ),
+                  ),
                   AmountText(
                     paise: project.netInvestmentPaise,
                     compact: true,
@@ -404,7 +423,15 @@ class _MoneyLine extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: InfraType.label)),
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(
+                color: InfraColors.textSecondary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
           AmountText(paise: paise, compact: true, color: color, size: 15),
         ],
       ),
@@ -427,34 +454,38 @@ class _DesktopKpi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: '$label $value',
-      child: Container(
-        padding: const EdgeInsets.all(15),
-        decoration: BoxDecoration(
-          color: InfraColors.surface,
-          borderRadius: InfraRadius.lgAll,
-          border: Border.all(color: InfraColors.border),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: color, size: 22),
-            const Spacer(),
-            Text(
-              value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: InfraType.amount.copyWith(color: color, fontSize: 22),
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: InfraColors.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: InfraColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 22),
+          const Spacer(),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.w900,
+              fontSize: 22,
             ),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: InfraType.caption.copyWith(fontWeight: FontWeight.w600),
+          ),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: InfraColors.textSecondary,
+              fontWeight: FontWeight.w700,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -494,20 +525,20 @@ class _HeroHeader extends StatelessWidget {
     final name = orgName;
     return Container(
       padding: EdgeInsets.fromLTRB(
-        InfraSpacing.lg,
-        MediaQuery.of(context).padding.top + InfraSpacing.lg,
-        InfraSpacing.lg,
-        InfraSpacing.xl,
+        20,
+        MediaQuery.of(context).padding.top + 20,
+        20,
+        28,
       ),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [InfraColors.navy, InfraColors.navyMid],
+          colors: [InfraColors.navy, Color(0xFF0A2A52)],
         ),
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(InfraRadius.xl),
-          bottomRight: Radius.circular(InfraRadius.xl),
+          bottomLeft: Radius.circular(24),
+          bottomRight: Radius.circular(24),
         ),
       ),
       child: Column(
@@ -517,10 +548,10 @@ class _HeroHeader extends StatelessWidget {
             children: [
               const NavdreamLogo(
                 size: 42,
-                borderRadius: BorderRadius.all(Radius.circular(12)),
+                borderRadius: BorderRadius.all(Radius.circular(13)),
                 showBorder: true,
               ),
-              const SizedBox(width: InfraSpacing.sm),
+              const SizedBox(width: 12),
               Expanded(
                 child: name == null
                     ? const SkeletonBox(width: 150, height: 20, radius: 6)
@@ -530,18 +561,22 @@ class _HeroHeader extends StatelessWidget {
                         child: Text(
                           name,
                           maxLines: 1,
-                          style: InfraType.screenTitle.copyWith(
-                            letterSpacing: 0.2,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 20,
+                            letterSpacing: 0.5,
                           ),
                         ),
                       ),
               ),
+              const Icon(Icons.notifications_outlined, color: Colors.white),
             ],
           ),
-          const SizedBox(height: InfraSpacing.lg),
-          Text(
+          const SizedBox(height: 22),
+          const Text(
             'Welcome to',
-            style: InfraType.supporting.copyWith(color: Colors.white70),
+            style: TextStyle(color: Colors.white70, fontSize: 15),
           ),
           if (name == null)
             const Padding(
@@ -551,15 +586,16 @@ class _HeroHeader extends StatelessWidget {
           else
             Text(
               name,
-              style: InfraType.display.copyWith(
+              style: const TextStyle(
                 color: InfraColors.gold,
+                fontWeight: FontWeight.w900,
                 fontSize: 26,
               ),
             ),
-          const SizedBox(height: InfraSpacing.xxs),
-          Text(
+          const SizedBox(height: 4),
+          const Text(
             AppConstants.appTagline,
-            style: InfraType.caption.copyWith(color: Colors.white70),
+            style: TextStyle(color: Colors.white70, fontSize: 13),
           ),
         ],
       ),
@@ -579,9 +615,9 @@ class _KpiRow extends StatelessWidget {
       crossAxisCount: 2,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      crossAxisSpacing: InfraSpacing.sm,
-      mainAxisSpacing: InfraSpacing.sm,
-      childAspectRatio: 1.5,
+      crossAxisSpacing: 12,
+      mainAxisSpacing: 12,
+      childAspectRatio: 1.55,
       children: s == null
           ? const [
               KpiCardSkeleton(),
@@ -669,7 +705,7 @@ class _ProjectsList extends StatelessWidget {
       children: projects
           .map(
             (p) => Padding(
-              padding: const EdgeInsets.only(bottom: InfraSpacing.sm),
+              padding: const EdgeInsets.only(bottom: 12),
               child: ProjectCard(project: p),
             ),
           )
@@ -690,8 +726,8 @@ class _ProjectsSkeleton extends StatelessWidget {
       children: [
         for (var i = 0; i < count; i++)
           Padding(
-            padding: const EdgeInsets.only(bottom: InfraSpacing.sm),
-            child: SkeletonBox(height: height, radius: 16),
+            padding: const EdgeInsets.only(bottom: 12),
+            child: SkeletonBox(height: height, radius: 14),
           ),
       ],
     );
@@ -734,15 +770,27 @@ class ProjectCard extends StatelessWidget {
     ].where((e) => (e ?? '').isNotEmpty).join(', ');
     return Card(
       child: InkWell(
-        borderRadius: InfraRadius.lgAll,
+        borderRadius: BorderRadius.circular(14),
         onTap: () =>
             context.push(AppRoutes.projectDetail(project.id), extra: project),
         child: Padding(
-          padding: InfraSpacing.card,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final stacked = constraints.maxWidth < 340;
-              final identity = Expanded(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: InfraColors.royalBlue.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.apartment,
+                  color: InfraColors.royalBlue,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -750,7 +798,10 @@ class ProjectCard extends StatelessWidget {
                       project.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: InfraType.cardTitle,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15,
+                      ),
                     ),
                     if (location.isNotEmpty)
                       Row(
@@ -766,40 +817,60 @@ class ProjectCard extends StatelessWidget {
                               location,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: InfraType.caption,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: InfraColors.textSecondary,
+                              ),
                             ),
                           ),
                         ],
                       ),
-                    const SizedBox(height: InfraSpacing.xs),
+                    const SizedBox(height: 8),
                     ProjectProgressBar(
                       percent: project.financialProgressPercent,
                     ),
                   ],
                 ),
-              );
-              final amounts = Column(
-                crossAxisAlignment: stacked
-                    ? CrossAxisAlignment.start
-                    : CrossAxisAlignment.end,
+              ),
+              const SizedBox(width: 10),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Text('Estimated Cost', style: InfraType.metadata),
+                  const Text(
+                    'Estimated Cost',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: InfraColors.textSecondary,
+                    ),
+                  ),
                   AmountText(
                     paise: project.totalEstimatedCostPaise,
                     compact: true,
                     size: 13,
                     color: InfraColors.navy,
                   ),
-                  const SizedBox(height: InfraSpacing.xxs),
-                  const Text('Net Invested', style: InfraType.metadata),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Net Invested',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: InfraColors.textSecondary,
+                    ),
+                  ),
                   AmountText(
                     paise: project.netInvestmentPaise,
                     compact: true,
                     size: 13,
                     color: InfraColors.gold,
                   ),
-                  const SizedBox(height: InfraSpacing.xxs),
-                  const Text('Received', style: InfraType.metadata),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Received',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: InfraColors.textSecondary,
+                    ),
+                  ),
                   AmountText(
                     paise: project.totalGovtReceivedPaise,
                     compact: true,
@@ -807,57 +878,12 @@ class ProjectCard extends StatelessWidget {
                     color: InfraColors.green,
                   ),
                 ],
-              );
-
-              if (stacked) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        _ProjectGlyph(),
-                        const SizedBox(width: InfraSpacing.sm),
-                        identity,
-                      ],
-                    ),
-                    const SizedBox(height: InfraSpacing.sm),
-                    amounts,
-                  ],
-                );
-              }
-
-              return Row(
-                children: [
-                  _ProjectGlyph(),
-                  const SizedBox(width: InfraSpacing.sm),
-                  identity,
-                  const SizedBox(width: 10),
-                  amounts,
-                  const Icon(
-                    Icons.chevron_right,
-                    color: InfraColors.textSecondary,
-                  ),
-                ],
-              );
-            },
+              ),
+              const Icon(Icons.chevron_right, color: InfraColors.textSecondary),
+            ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _ProjectGlyph extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 46,
-      height: 46,
-      decoration: BoxDecoration(
-        color: InfraColors.royalBlue.withValues(alpha: 0.1),
-        borderRadius: InfraRadius.mdAll,
-      ),
-      child: const Icon(Icons.apartment, color: InfraColors.royalBlue),
     );
   }
 }

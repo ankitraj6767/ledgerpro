@@ -277,7 +277,10 @@ class _CaptureBanner extends StatelessWidget {
               children: [
                 Text(
                   status.label,
-                  style: InfraType.cardTitle.copyWith(fontSize: 12.5),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 12.5,
+                  ),
                 ),
                 if (capturedAt != null)
                   Text(
@@ -334,7 +337,7 @@ class _MaterialMismatchWarning extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Material differs from the portal',
-                  style: InfraType.cardTitle.copyWith(fontSize: 13),
+                  style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13),
                 ),
               ),
             ],
@@ -400,8 +403,8 @@ class _Group extends StatelessWidget {
           children: [
             Text(
               title,
-              style: InfraType.caption.copyWith(
-                fontWeight: FontWeight.w700,
+              style: const TextStyle(
+                fontWeight: FontWeight.w900,
                 fontSize: 12,
                 color: InfraColors.textPrimary,
               ),

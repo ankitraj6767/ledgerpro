@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/infra_theme.dart';
-
 class QuickActionButton extends StatelessWidget {
   const QuickActionButton({
     super.key,
@@ -26,27 +24,29 @@ class QuickActionButton extends StatelessWidget {
         children: [
           Tooltip(
             message: label,
-            child: Material(
-              color: effectiveColor.withValues(alpha: 0.1),
-              borderRadius: InfraRadius.mdAll,
-              child: InkWell(
-                borderRadius: InfraRadius.mdAll,
-                onTap: onPressed,
-                child: SizedBox(
-                  width: 56,
-                  height: 56,
-                  child: Icon(icon, color: effectiveColor),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: onPressed,
+              child: Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: effectiveColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
                 ),
+                child: Icon(icon, color: effectiveColor),
               ),
             ),
           ),
-          const SizedBox(height: InfraSpacing.xs),
+          const SizedBox(height: 8),
           Text(
             label,
             maxLines: 2,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: InfraType.caption.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
         ],
       ),

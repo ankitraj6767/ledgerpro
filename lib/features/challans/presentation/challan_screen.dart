@@ -511,9 +511,11 @@ class _ListHeader extends StatelessWidget {
                 SizedBox(height: 4),
                 Text(
                   'Recent challans',
-                  style: InfraType.display.copyWith(
+                  style: TextStyle(
                     color: InfraColors.navy,
+                    fontWeight: FontWeight.w700,
                     fontSize: 22,
+                    letterSpacing: -0.5,
                   ),
                 ),
               ],

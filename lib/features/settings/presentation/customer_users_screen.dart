@@ -241,9 +241,7 @@ class _CustomerList extends ConsumerWidget {
                   leading: const SizedBox.square(
                     dimension: 44,
                     child: CircleAvatar(
-                      backgroundColor: InfraColors.royalBlue.withValues(
-                        alpha: 0.12,
-                      ),
+                      backgroundColor: Color(0xFFEAF1FF),
                       child: Icon(
                         Icons.person_outline,
                         color: InfraColors.royalBlue,
@@ -254,7 +252,7 @@ class _CustomerList extends ConsumerWidget {
                     entry.$2.fullName ?? entry.$2.email ?? 'Customer',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: InfraType.cardTitle,
+                    style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

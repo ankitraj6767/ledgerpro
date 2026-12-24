@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/infra_theme.dart';
-
 class MetricCard extends StatelessWidget {
   const MetricCard({
     super.key,
@@ -23,18 +21,18 @@ class MetricCard extends StatelessWidget {
     final effectiveColor = color ?? Theme.of(context).colorScheme.primary;
     return Card(
       child: Padding(
-        padding: InfraSpacing.card,
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  width: 36,
-                  height: 36,
+                  width: 34,
+                  height: 34,
                   decoration: BoxDecoration(
                     color: effectiveColor.withValues(alpha: 0.1),
-                    borderRadius: InfraRadius.mdAll,
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(icon, color: effectiveColor, size: 20),
                 ),
@@ -45,29 +43,34 @@ class MetricCard extends StatelessWidget {
                       subtitle!,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.end,
-                      style: InfraType.caption.copyWith(
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.65),
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
               ],
             ),
-            const SizedBox(height: InfraSpacing.md),
+            const SizedBox(height: 16),
             Text(
               value,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: InfraType.amount.copyWith(
-                fontSize: 20,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w900,
                 color: effectiveColor,
               ),
             ),
-            const SizedBox(height: InfraSpacing.xxs),
+            const SizedBox(height: 4),
             Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: InfraType.caption.copyWith(fontWeight: FontWeight.w700),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
           ],
         ),

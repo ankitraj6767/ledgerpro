@@ -87,7 +87,7 @@ class _ChallanCardState extends State<ChallanCard> {
       clipBehavior: Clip.antiAlias,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(22),
         side: BorderSide(
           color: widget.selected ? InfraColors.navy : InfraColors.border,
           width: widget.selected ? 1.5 : 1,
@@ -297,8 +297,8 @@ class _ChallanCardState extends State<ChallanCard> {
                         : Icons.schedule_outlined,
                     size: 16,
                     color: royaltyPaid
-                        ? InfraColors.green
-                        : InfraColors.orange,
+                        ? const Color(0xFF147647)
+                        : const Color(0xFF946018),
                   ),
                   const SizedBox(width: 7),
                   Expanded(
@@ -314,8 +314,8 @@ class _ChallanCardState extends State<ChallanCard> {
                             fontWeight: FontWeight.w600,
                             height: 1.4,
                             color: royaltyPaid
-                                ? InfraColors.green
-                                : InfraColors.orange,
+                                ? const Color(0xFF147647)
+                                : const Color(0xFF946018),
                           ),
                         ),
                         if (challan.royaltyPaidAt != null)

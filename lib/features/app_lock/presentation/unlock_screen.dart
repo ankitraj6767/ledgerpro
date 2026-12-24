@@ -143,7 +143,7 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
               padding: const EdgeInsets.all(11),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: AuthPalette.gold.withValues(alpha: 0.45)),
+                border: Border.all(color: const Color(0xFFE1D8C5)),
               ),
               child: Container(
                 decoration: BoxDecoration(
@@ -191,7 +191,7 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
           ),
           const SizedBox(height: 12),
           const Text(
-            'Enter your PIN to unlock ${AppConstants.appName}.',
+            'Enter your PIN to unlock NAVDREAM.',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AuthPalette.muted,

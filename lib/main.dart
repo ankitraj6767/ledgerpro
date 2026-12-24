@@ -12,7 +12,6 @@ import 'app/app.dart';
 import 'app/constants/app_constants.dart';
 import 'app/constants/supabase_config.dart';
 import 'app/router/app_router.dart';
-import 'app/theme/infra_theme.dart';
 import 'core/cache/challan_cache.dart';
 import 'core/cache/dashboard_cache.dart';
 import 'core/cache/project_detail_cache.dart';
@@ -157,9 +156,9 @@ class _AppErrorFallback extends StatefulWidget {
 }
 
 class _AppErrorFallbackState extends State<_AppErrorFallback> {
-  static const _navy = InfraColors.navy;
-  static const _gold = InfraColors.gold;
-  static const _blue = InfraColors.royalBlue;
+  static const _navy = Color(0xFF03152E);
+  static const _gold = Color(0xFFD6A83A);
+  static const _blue = Color(0xFF1D74F5);
 
   bool _showDetails = false;
 

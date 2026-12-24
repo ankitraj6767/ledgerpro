@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../app/theme/infra_theme.dart';
 import '../../../core/refresh/pull_to_refresh.dart';
 import '../../../core/richtext/rich_text_editor.dart';
 import '../../../core/richtext/rich_text_view.dart';
@@ -138,9 +137,7 @@ class _ProjectNotesScreenState extends ConsumerState<ProjectNotesScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodySmall
-                                      ?.copyWith(
-                                        color: InfraColors.textSecondary,
-                                      ),
+                                      ?.copyWith(color: Colors.grey),
                                 ),
                               ),
                           ],
@@ -203,7 +200,7 @@ class _ProjectNotesScreenState extends ConsumerState<ProjectNotesScreen> {
         if (canDelete)
           const PopupMenuItem(
             value: 'delete',
-            child: Text('Delete', style: TextStyle(color: InfraColors.red)),
+            child: Text('Delete', style: TextStyle(color: Colors.red)),
           ),
       ],
     );
@@ -229,7 +226,10 @@ class _ProjectNotesScreenState extends ConsumerState<ProjectNotesScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text('Edit note', style: InfraType.section),
+                  const Text(
+                    'Edit note',
+                    style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
+                  ),
                   const SizedBox(height: 12),
                   RichTextEditorField(
                     controller: controller,
@@ -309,7 +309,7 @@ class _ProjectNotesScreenState extends ConsumerState<ProjectNotesScreen> {
             child: const Text('Cancel'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: InfraColors.red),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: const Text('Delete'),
           ),

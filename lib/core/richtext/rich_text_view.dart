@@ -2,7 +2,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../app/theme/infra_theme.dart';
 import 'rich_text_document.dart';
 
 /// Renders rich text (the Markdown subset / Delta JSON understood by
@@ -149,9 +148,7 @@ class _RichTextViewState extends State<RichTextView> {
           decoration: BoxDecoration(
             border: Border(
               left: BorderSide(
-                color:
-                    base.color?.withValues(alpha: 0.35) ??
-                    InfraColors.textSecondary,
+                color: base.color?.withValues(alpha: 0.35) ?? Colors.grey,
                 width: 3,
               ),
             ),
@@ -199,9 +196,9 @@ class _RichTextViewState extends State<RichTextView> {
       final link = span.link;
       if (link != null) {
         style = style.copyWith(
-          color: InfraColors.royalBlue,
+          color: const Color(0xFF1D74F5),
           decoration: TextDecoration.underline,
-          decorationColor: InfraColors.royalBlue,
+          decorationColor: const Color(0xFF1D74F5),
         );
         final recognizer = TapGestureRecognizer()..onTap = () => _openLink(link);
         _recognizers.add(recognizer);

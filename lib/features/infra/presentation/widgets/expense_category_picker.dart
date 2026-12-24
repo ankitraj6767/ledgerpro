@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/theme/infra_theme.dart';
 import '../../../../shared/models/infra_models.dart';
 
 /// The nested category list used by the expense autocomplete overlay.
@@ -60,7 +59,7 @@ class _ExpenseCategoryOptionsViewState
                     ? Icons.folder_outlined
                     : Icons.category_outlined,
               ),
-              title: Text(category.name, style: InfraType.cardTitle),
+              title: Text(category.name),
               subtitle: category.hasSubcategories
                   ? const Text('Category')
                   : null,

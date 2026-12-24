@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/constants/app_constants.dart';
-import '../../../app/theme/infra_theme.dart';
 import '../../../data/repositories/infra_repository.dart';
 import '../../../shared/components/infra_components.dart';
 import '../../../shared/components/navdream_logo.dart';
@@ -41,13 +40,13 @@ class _OrganizationSetupScreenState
       appBar: AppBar(title: const Text('Set up your organization')),
       body: ResponsiveFormArea(
         child: ListView(
-          padding: const EdgeInsets.all(InfraSpacing.lg),
+          padding: const EdgeInsets.all(16),
           children: [
             Row(
               children: [
                 const NavdreamLogo(
                   size: 58,
-                  borderRadius: BorderRadius.all(Radius.circular(16)),
+                  borderRadius: BorderRadius.all(Radius.circular(17)),
                   showBorder: true,
                   showShadow: true,
                 ),
@@ -55,47 +54,43 @@ class _OrganizationSetupScreenState
                 Expanded(
                   child: Text(
                     'Welcome to ${AppConstants.appName}',
-                    style: Theme.of(context).textTheme.titleLarge,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: InfraSpacing.sm),
-            const Text(
-              'Create your organization to start managing projects.',
-              style: InfraType.supporting,
-            ),
-            const SizedBox(height: InfraSpacing.lg),
+            const SizedBox(height: 12),
+            const Text('Create your organization to start managing projects.'),
+            const SizedBox(height: 20),
             TextField(
               controller: _orgName,
               textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.next,
               decoration: const InputDecoration(
                 labelText: 'Organization name',
                 prefixIcon: Icon(Icons.apartment),
               ),
             ),
-            const SizedBox(height: InfraSpacing.sm),
+            const SizedBox(height: 12),
             TextField(
               controller: _ownerName,
               textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.next,
               decoration: const InputDecoration(
                 labelText: 'Owner name',
                 prefixIcon: Icon(Icons.person_outline),
               ),
             ),
-            const SizedBox(height: InfraSpacing.sm),
+            const SizedBox(height: 12),
             TextField(
               controller: _phone,
               keyboardType: TextInputType.phone,
-              textInputAction: TextInputAction.next,
               decoration: const InputDecoration(
                 labelText: 'Phone',
                 prefixIcon: Icon(Icons.phone_outlined),
               ),
             ),
-            const SizedBox(height: InfraSpacing.sm),
+            const SizedBox(height: 12),
             TextField(
               controller: _address,
               maxLines: 2,
@@ -104,7 +99,7 @@ class _OrganizationSetupScreenState
                 prefixIcon: Icon(Icons.location_on_outlined),
               ),
             ),
-            const SizedBox(height: InfraSpacing.lg),
+            const SizedBox(height: 18),
             FilledButton.icon(
               onPressed: _saving ? null : _save,
               icon: _saving

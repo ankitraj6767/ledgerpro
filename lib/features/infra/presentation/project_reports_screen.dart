@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/theme/infra_theme.dart';
 import '../../../core/refresh/pull_to_refresh.dart';
 import '../../../data/repositories/infra_repository.dart';
 import '../../../shared/components/infra_components.dart';
@@ -47,15 +46,8 @@ class _ProjectReportsScreenState extends ConsumerState<ProjectReportsScreen> {
               onRefresh: () => ref.refreshProject(widget.projectId),
               child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: InfraSpacing.screen,
+              padding: const EdgeInsets.all(16),
               children: [
-                Text(project.name, style: InfraType.section.copyWith(fontSize: 18)),
-                const SizedBox(height: InfraSpacing.xxs),
-                const Text(
-                  'Generate and share project financial reports.',
-                  style: InfraType.supporting,
-                ),
-                const SizedBox(height: InfraSpacing.md),
                 _card(
                   icon: Icons.summarize_outlined,
                   title: 'Project Summary (PDF)',
@@ -97,24 +89,13 @@ class _ProjectReportsScreenState extends ConsumerState<ProjectReportsScreen> {
     required String subtitle,
     required VoidCallback onTap,
   }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: InfraSpacing.sm),
-      child: Card(
-        child: ListTile(
-          leading: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: InfraColors.royalBlue.withValues(alpha: 0.1),
-              borderRadius: InfraRadius.mdAll,
-            ),
-            child: Icon(icon, color: InfraColors.royalBlue),
-          ),
-          title: Text(title, style: InfraType.cardTitle),
-          subtitle: Text(subtitle),
-          trailing: const Icon(Icons.ios_share_outlined),
-          onTap: _busy ? null : onTap,
-        ),
+    return Card(
+      child: ListTile(
+        leading: Icon(icon),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.ios_share_outlined),
+        onTap: _busy ? null : onTap,
       ),
     );
   }

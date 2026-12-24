@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/constants/app_constants.dart';
-import '../../../app/theme/infra_theme.dart';
 import '../../../core/security/app_session_controller.dart';
 import '../../../shared/components/infra_components.dart';
 
@@ -51,20 +50,21 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
       ),
       body: ResponsiveFormArea(
         child: ListView(
-          padding: const EdgeInsets.all(InfraSpacing.lg),
+          padding: const EdgeInsets.all(20),
           children: [
             Text(
               'Protect local ledger data',
-              style: Theme.of(context).textTheme.headlineSmall,
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
             ),
-            const SizedBox(height: InfraSpacing.xs),
+            const SizedBox(height: 8),
             Text(
               isMandatorySetup
                   ? 'Create a PIN so you can quickly unlock next time without signing in again.'
                   : 'PIN is stored as a salted hash on this device.',
-              style: InfraType.supporting,
             ),
-            const SizedBox(height: InfraSpacing.lg),
+            const SizedBox(height: 20),
             TextField(
               controller: _pinController,
               keyboardType: TextInputType.number,
@@ -173,8 +173,8 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
     return switch (defaultTargetPlatform) {
       TargetPlatform.iOS || TargetPlatform.macOS => 'Touch ID / Face ID',
       TargetPlatform.windows => 'Windows Hello',
-      TargetPlatform.android => 'Biometric',
-      _ => 'Biometric',
+      TargetPlatform.android => 'biometric',
+      _ => 'biometric',
     };
   }
 

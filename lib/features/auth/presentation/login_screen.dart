@@ -206,7 +206,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AuthPalette.line.withValues(alpha: 0.55),
+        color: const Color(0xFFF0F3F5),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(

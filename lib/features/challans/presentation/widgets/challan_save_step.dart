@@ -74,13 +74,22 @@ class ChallanSaveStep extends ConsumerWidget {
                       size: 20,
                     ),
                     SizedBox(width: 8),
-                    Text('Challan saved', style: InfraType.cardTitle),
+                    Text(
+                      'Challan saved',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 14,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Text(
                   saved.challanNumber,
-                  style: InfraType.section.copyWith(fontSize: 16),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(

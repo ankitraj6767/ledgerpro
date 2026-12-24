@@ -69,18 +69,7 @@ class _ProjectsListScreenState extends ConsumerState<ProjectsListScreen> {
           ),
           Expanded(
             child: projectsAsync.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.fromLTRB(16, 8, 16, 16),
-                child: Column(
-                  children: [
-                    SkeletonBox(height: 88, radius: 16),
-                    SizedBox(height: 12),
-                    SkeletonBox(height: 88, radius: 16),
-                    SizedBox(height: 12),
-                    SkeletonBox(height: 88, radius: 16),
-                  ],
-                ),
-              ),
+              loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => ErrorStateView(
                 message: 'Could not load projects: $error',
                 onRetry: () => ref.invalidate(projectsProvider),
@@ -137,29 +126,7 @@ class _ProjectsListScreenState extends ConsumerState<ProjectsListScreen> {
     return Scaffold(
       backgroundColor: InfraColors.background,
       body: projectsAsync.when(
-        loading: () => const Padding(
-          padding: EdgeInsets.all(18),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 390,
-                child: Column(
-                  children: [
-                    SkeletonBox(height: 28, width: 140),
-                    SizedBox(height: 14),
-                    SkeletonBox(height: 48),
-                    SizedBox(height: 12),
-                    SkeletonBox(height: 72, radius: 12),
-                    SizedBox(height: 8),
-                    SkeletonBox(height: 72, radius: 12),
-                  ],
-                ),
-              ),
-              SizedBox(width: 18),
-              Expanded(child: SkeletonBox(height: 280, radius: 16)),
-            ],
-          ),
-        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => ErrorStateView(
           message: 'Could not load projects: $error',
           onRetry: () => ref.invalidate(projectsProvider),
@@ -188,7 +155,10 @@ class _ProjectsListScreenState extends ConsumerState<ProjectsListScreen> {
                           const Expanded(
                             child: Text(
                               'Projects',
-                              style: InfraType.display.copyWith(fontSize: 22),
+                              style: TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 22,
+                              ),
                             ),
                           ),
                           if (permissions.canManageProjects)
@@ -421,15 +391,15 @@ class _DesktopProjectListTile extends StatelessWidget {
     return Material(
       color: selected
           ? InfraColors.royalBlue.withValues(alpha: 0.08)
-          : InfraColors.surface,
+          : Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: InfraRadius.mdAll,
+        borderRadius: BorderRadius.circular(8),
         side: BorderSide(
           color: selected ? InfraColors.royalBlue : InfraColors.border,
         ),
       ),
       child: InkWell(
-        borderRadius: InfraRadius.mdAll,
+        borderRadius: BorderRadius.circular(8),
         onTap: onTap,
         onDoubleTap: onOpen,
         child: Padding(
@@ -444,7 +414,10 @@ class _DesktopProjectListTile extends StatelessWidget {
                       project.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: InfraType.cardTitle.copyWith(fontSize: 14),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 14,
+                      ),
                     ),
                   ),
                   StatusPill(
@@ -490,7 +463,7 @@ class _DesktopProjectPreview extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         color: InfraColors.surface,
-        borderRadius: InfraRadius.lgAll,
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: InfraColors.border),
       ),
       child: Column(
@@ -509,7 +482,10 @@ class _DesktopProjectPreview extends ConsumerWidget {
                         project.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: InfraType.display.copyWith(fontSize: 24),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 24,
+                        ),
                       ),
                       const SizedBox(height: 8),
                       Wrap(
@@ -558,11 +534,8 @@ class _DesktopProjectPreview extends ConsumerWidget {
           Expanded(
             child: summary.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (error, _) => ErrorStateView(
-                message: 'Could not load: $error',
-                onRetry: () =>
-                    ref.invalidate(projectFinancialSummaryProvider(project.id)),
-              ),
+              error: (error, _) =>
+                  Center(child: Text('Could not load: $error')),
               data: (value) => ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
@@ -674,7 +647,7 @@ class _PreviewMetric extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: InfraColors.background,
-        borderRadius: InfraRadius.mdAll,
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: InfraColors.border),
       ),
       child: Column(
