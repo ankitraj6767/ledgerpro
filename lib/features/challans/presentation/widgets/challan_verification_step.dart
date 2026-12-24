@@ -69,10 +69,14 @@ class ChallanVerificationStep extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.error_outline, size: 18, color: InfraColors.red),
-                    SizedBox(width: 8),
+                    const Icon(
+                      Icons.error_outline,
+                      size: 18,
+                      color: InfraColors.red,
+                    ),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         'Could not capture this challan',

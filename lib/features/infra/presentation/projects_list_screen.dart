@@ -185,7 +185,7 @@ class _ProjectsListScreenState extends ConsumerState<ProjectsListScreen> {
                     children: [
                       Row(
                         children: [
-                          const Expanded(
+                          Expanded(
                             child: Text(
                               'Projects',
                               style: InfraType.display.copyWith(fontSize: 22),
