@@ -57,7 +57,7 @@ class ChallanWorkspaceTheme extends StatelessWidget {
           elevation: 0,
           margin: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(16),
             side: const BorderSide(color: InfraColors.border),
           ),
         ),
@@ -140,15 +140,8 @@ class ChallanPanel extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: InfraColors.border),
-        boxShadow: [
-          BoxShadow(
-            color: InfraColors.navy.withValues(alpha: 0.025),
-            blurRadius: 24,
-            offset: const Offset(0, 6),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

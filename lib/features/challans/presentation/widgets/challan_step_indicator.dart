@@ -33,7 +33,7 @@ class ChallanStepIndicator extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: const Color(0xFF284254)),
           ),
           child: Column(

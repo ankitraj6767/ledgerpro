@@ -20,10 +20,12 @@ import '../../features/settings/presentation/audit_logs_screen.dart';
 import '../../features/settings/presentation/customer_users_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/settings/presentation/sync_queue_screen.dart';
+import '../../shared/components/infra_components.dart';
 import '../../shared/components/navdream_logo.dart';
 import '../../shared/models/infra_models.dart';
 import '../../shared/widgets/infra_shell.dart';
 import '../constants/app_constants.dart';
+import '../theme/infra_theme.dart';
 
 /// Safely resolves a route's `extra` payload into an [InfraProject].
 ///
@@ -276,25 +278,12 @@ class _MissingExtraScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Unavailable')),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.info_outline, size: 44),
-              const SizedBox(height: 12),
-              const Text(
-                'This screen needs to be opened from a project.',
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: () => context.go(AppRoutes.projects),
-                child: const Text('Go to Projects'),
-              ),
-            ],
-          ),
+      body: EmptyState(
+        icon: Icons.info_outline,
+        title: 'This screen needs to be opened from a project.',
+        action: FilledButton(
+          onPressed: () => context.go(AppRoutes.projects),
+          child: const Text('Go to Projects'),
         ),
       ),
     );
@@ -307,38 +296,38 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF03152E),
+      backgroundColor: InfraColors.navy,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(28),
+          padding: const EdgeInsets.all(InfraSpacing.xl),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Spacer(),
               const NavdreamLogo(
                 size: 88,
-                borderRadius: BorderRadius.all(Radius.circular(26)),
+                borderRadius: BorderRadius.all(Radius.circular(22)),
                 showBorder: true,
                 showShadow: true,
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: InfraSpacing.lg),
               Text(
                 AppConstants.appName,
-                style: const TextStyle(
+                style: InfraType.display.copyWith(
                   color: Colors.white,
-                  fontWeight: FontWeight.w900,
                   fontSize: 30,
+                  letterSpacing: 0.4,
                 ),
               ),
-              const SizedBox(height: 8),
-              const Text(
+              const SizedBox(height: InfraSpacing.xs),
+              Text(
                 AppConstants.appTagline,
-                style: TextStyle(color: Colors.white70, fontSize: 14),
+                style: InfraType.supporting.copyWith(color: Colors.white70),
               ),
               const Spacer(),
               const LinearProgressIndicator(
-                minHeight: 4,
-                color: Color(0xFFD6A83A),
+                minHeight: 3,
+                color: InfraColors.gold,
                 backgroundColor: Colors.white24,
               ),
             ],

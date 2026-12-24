@@ -116,7 +116,10 @@ class _SummaryCard extends StatelessWidget {
       color: color.withValues(alpha: 0.1),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Row(
+        child: Wrap(
+          spacing: 14,
+          runSpacing: 12,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Icon(
               !online
@@ -129,23 +132,14 @@ class _SummaryCard extends StatelessWidget {
               color: color,
               size: 34,
             ),
-            const SizedBox(width: 14),
-            Expanded(
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 160, maxWidth: 420),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 16,
-                    ),
-                  ),
+                  Text(title, style: InfraType.section.copyWith(fontSize: 16)),
                   const SizedBox(height: 4),
-                  Text(
-                    lastSynced,
-                    style: const TextStyle(color: InfraColors.textSecondary),
-                  ),
+                  Text(lastSynced, style: InfraType.supporting),
                 ],
               ),
             ),

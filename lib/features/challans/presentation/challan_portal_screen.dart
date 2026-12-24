@@ -557,36 +557,48 @@ class _ChallanPortalScreenState extends ConsumerState<ChallanPortalScreen> {
                 color: InfraColors.surface,
                 border: Border(top: BorderSide(color: InfraColors.border)),
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => Navigator.of(context).pop(false),
-                      icon: const Icon(Icons.arrow_back, size: 18),
-                      label: const Text('Back to LedgerPro'),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    flex: 2,
-                    child: FilledButton.icon(
-                      onPressed: controller == null || state.isCapturing
-                          ? null
-                          : _capture,
-                      icon: state.isCapturing
-                          ? const SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Icon(Icons.download_done_outlined, size: 18),
-                      label: const Text('Capture displayed details'),
-                    ),
-                  ),
-                ],
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final stacked = constraints.maxWidth < 360;
+                  final back = OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    icon: const Icon(Icons.arrow_back, size: 18),
+                    label: const Text('Back to LedgerPro'),
+                  );
+                  final capture = FilledButton.icon(
+                    onPressed: controller == null || state.isCapturing
+                        ? null
+                        : _capture,
+                    icon: state.isCapturing
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Icon(Icons.download_done_outlined, size: 18),
+                    label: const Text('Capture displayed details'),
+                  );
+                  if (stacked) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        capture,
+                        const SizedBox(height: 8),
+                        back,
+                      ],
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(child: back),
+                      const SizedBox(width: 10),
+                      Expanded(flex: 2, child: capture),
+                    ],
+                  );
+                },
               ),
             ),
           ),

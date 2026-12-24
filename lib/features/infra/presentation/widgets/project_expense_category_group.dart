@@ -69,7 +69,7 @@ class _ProjectExpenseCategoryGroupSectionState
               widget.group.category,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+              style: InfraType.cardTitle.copyWith(fontSize: 14),
             ),
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 2),

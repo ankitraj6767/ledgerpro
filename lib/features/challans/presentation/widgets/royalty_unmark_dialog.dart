@@ -41,7 +41,7 @@ class RoyaltyUnmarkDialog extends StatelessWidget {
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       constraints: const BoxConstraints(maxWidth: 440),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(16),
         side: const BorderSide(color: InfraColors.border),
       ),
       // Material keeps the decision buttons visible while the explanation can

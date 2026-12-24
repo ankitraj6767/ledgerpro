@@ -281,7 +281,7 @@ class _CalendarViewState extends State<_CalendarView> {
               LinearProgressIndicator(
                 value: calendar.recordedDays / total,
                 borderRadius: BorderRadius.circular(4),
-                color: const Color(0xFF53D9A3),
+                color: InfraColors.green,
                 backgroundColor: Colors.white24,
                 semanticsLabel: 'Days with expenses',
               ),
@@ -485,8 +485,8 @@ class _CalendarViewState extends State<_CalendarView> {
               : active
               ? InfraColors.navy
               : recorded
-              ? const Color(0xFFE4F7EE)
-              : const Color(0xFFFFF2DA),
+              ? InfraColors.green.withValues(alpha: 0.12)
+              : InfraColors.gold.withValues(alpha: 0.16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
             side: day == calendar.today

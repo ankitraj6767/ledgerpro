@@ -50,18 +50,13 @@ class DonutExpenseChart extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
-                    'Total',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: InfraColors.textSecondary,
-                    ),
-                  ),
+                  const Text('Total', style: InfraType.metadata),
                   Text(
                     Money.fromPaise(total).formatCompactInr(),
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w900,
+                    style: InfraType.caption.copyWith(
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: InfraType.tabular,
+                      color: InfraColors.textPrimary,
                     ),
                   ),
                 ],
@@ -93,14 +88,17 @@ class DonutExpenseChart extends StatelessWidget {
                         s.label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 12),
+                        style: InfraType.caption.copyWith(
+                          color: InfraColors.textPrimary,
+                        ),
                       ),
                     ),
                     Text(
                       '${pct.toStringAsFixed(1)}%',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
+                      style: InfraType.caption.copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: InfraType.tabular,
+                        color: InfraColors.textPrimary,
                       ),
                     ),
                   ],

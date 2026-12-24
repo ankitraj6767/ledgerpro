@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/constants/app_constants.dart';
 import '../../../app/theme/infra_theme.dart';
+import '../../../core/money/money.dart';
 import '../../../core/security/app_session_controller.dart';
 import '../../../core/refresh/pull_to_refresh.dart';
 import '../../../core/update/presentation/update_prompt.dart';
@@ -64,34 +65,45 @@ class GlobalExpensesScreen extends ConsumerWidget {
       onRefresh: () => ref.refreshWorkspace(),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(16),
+        padding: InfraSpacing.screen,
         children: [
           const Text(
             'Select a project to view or add expenses',
-            style: TextStyle(color: InfraColors.textSecondary),
+            style: InfraType.supporting,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: InfraSpacing.sm),
           ...projects.map(
-            (p) => Card(
-              child: ListTile(
-                leading: const Icon(
-                  Icons.business_outlined,
-                  color: InfraColors.royalBlue,
-                ),
-                title: Text(
-                  p.name,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                subtitle: Text(
-                  'Total expenses: ₹${(p.totalExpensePaise / 100).toStringAsFixed(2)}',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(
-                  AppRoutes.projectDetail(
-                    p.id,
-                    tab: AppRoutes.projectDetailExpensesTab,
+            (p) => Padding(
+              padding: const EdgeInsets.only(bottom: InfraSpacing.sm),
+              child: Card(
+                child: ListTile(
+                  leading: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: InfraColors.royalBlue.withValues(alpha: 0.1),
+                      borderRadius: InfraRadius.mdAll,
+                    ),
+                    child: const Icon(
+                      Icons.business_outlined,
+                      color: InfraColors.royalBlue,
+                    ),
                   ),
-                  extra: p,
+                  title: Text(p.name, style: InfraType.cardTitle),
+                  subtitle: Text(
+                    'Total expenses: ${Money.fromPaise(p.totalExpensePaise).formatInr()}',
+                    style: InfraType.supporting.copyWith(
+                      fontFeatures: InfraType.tabular,
+                    ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(
+                    AppRoutes.projectDetail(
+                      p.id,
+                      tab: AppRoutes.projectDetailExpensesTab,
+                    ),
+                    extra: p,
+                  ),
                 ),
               ),
             ),
@@ -137,33 +149,40 @@ class GlobalReportsScreen extends ConsumerWidget {
           return RefreshIndicator(
             onRefresh: () => ref.refreshWorkspace(),
             child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(16),
-            children: [
-              const Text(
-                'Project reports',
-                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-              ),
-              const SizedBox(height: 12),
-              ...projects.map(
-                (p) => Card(
-                  child: ListTile(
-                    leading: const Icon(
-                      Icons.picture_as_pdf_outlined,
-                      color: InfraColors.royalBlue,
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: InfraSpacing.screen,
+              children: [
+                const Text('Project reports', style: InfraType.section),
+                const SizedBox(height: InfraSpacing.sm),
+                ...projects.map(
+                  (p) => Padding(
+                    padding: const EdgeInsets.only(bottom: InfraSpacing.sm),
+                    child: Card(
+                      child: ListTile(
+                        leading: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: InfraColors.royalBlue.withValues(alpha: 0.1),
+                            borderRadius: InfraRadius.mdAll,
+                          ),
+                          child: const Icon(
+                            Icons.picture_as_pdf_outlined,
+                            color: InfraColors.royalBlue,
+                          ),
+                        ),
+                        title: Text(p.name, style: InfraType.cardTitle),
+                        subtitle: const Text('PDF reports'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => context.push(
+                          AppRoutes.projectReports(p.id),
+                          extra: p,
+                        ),
+                      ),
                     ),
-                    title: Text(
-                      p.name,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
-                    ),
-                    subtitle: const Text('PDF reports'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () =>
-                        context.push(AppRoutes.projectReports(p.id), extra: p),
                   ),
                 ),
-              ),
-            ],
+              ],
             ),
           );
         },
@@ -185,96 +204,96 @@ class ProfileScreen extends ConsumerWidget {
       body: RefreshIndicator(
         onRefresh: () => ref.refreshWorkspace(),
         child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(16),
-        children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  const NavdreamLogo(
-                    size: 56,
-                    borderRadius: BorderRadius.all(Radius.circular(16)),
-                    showBorder: true,
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          orgAsync.value?.name ?? AppConstants.appName,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w900,
-                            fontSize: 18,
-                          ),
-                        ),
-                        Text(
-                          orgAsync.value?.ownerName ?? 'Owner',
-                          style: const TextStyle(
-                            color: InfraColors.textSecondary,
-                          ),
-                        ),
-                      ],
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: InfraSpacing.screen,
+          children: [
+            Card(
+              child: Padding(
+                padding: InfraSpacing.card,
+                child: Row(
+                  children: [
+                    const NavdreamLogo(
+                      size: 56,
+                      borderRadius: BorderRadius.all(Radius.circular(16)),
+                      showBorder: true,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            orgAsync.value?.name ?? AppConstants.appName,
+                            style: InfraType.section.copyWith(fontSize: 18),
+                          ),
+                          Text(
+                            orgAsync.value?.ownerName ?? 'Owner',
+                            style: InfraType.supporting,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-          if (permissions.canEditSettings)
-            _tile(
-              context,
-              Icons.settings_outlined,
-              'Settings',
-              AppRoutes.settings,
+            const SizedBox(height: InfraSpacing.md),
+            const Padding(
+              padding: EdgeInsets.only(bottom: InfraSpacing.xs, left: 4),
+              child: Text('Workspace', style: InfraType.caption),
             ),
-          if (permissions.canManageUsers)
-            _tile(
-              context,
-              Icons.group_outlined,
-              'Customers',
-              AppRoutes.customers,
+            if (permissions.canEditSettings)
+              _tile(
+                context,
+                Icons.settings_outlined,
+                'Settings',
+                AppRoutes.settings,
+              ),
+            if (permissions.canManageUsers)
+              _tile(
+                context,
+                Icons.group_outlined,
+                'Customers',
+                AppRoutes.customers,
+              ),
+            if (permissions.canViewAuditLogs)
+              _tile(
+                context,
+                Icons.manage_search_outlined,
+                'Audit logs',
+                AppRoutes.auditLogs,
+              ),
+            _tile(context, Icons.lock_outline, 'App lock', AppRoutes.appLock),
+            const _AppUpdateTile(),
+            const SizedBox(height: InfraSpacing.md),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: InfraColors.red,
+                side: BorderSide(color: InfraColors.red.withValues(alpha: 0.35)),
+              ),
+              onPressed: () async {
+                await ref.read(appSessionControllerProvider).signOut();
+                if (context.mounted) context.go(AppRoutes.login);
+              },
+              icon: const Icon(Icons.logout),
+              label: const Text('Sign out'),
             ),
-          if (permissions.canViewAuditLogs)
-            _tile(
-              context,
-              Icons.manage_search_outlined,
-              'Audit logs',
-              AppRoutes.auditLogs,
-            ),
-          _tile(context, Icons.lock_outline, 'App lock', AppRoutes.appLock),
-          const _AppUpdateTile(),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(foregroundColor: InfraColors.red),
-            onPressed: () async {
-              await ref.read(appSessionControllerProvider).signOut();
-              if (context.mounted) context.go(AppRoutes.login);
-            },
-            icon: const Icon(Icons.logout),
-            label: const Text('Sign out'),
-          ),
-        ],
+          ],
         ),
       ),
     );
   }
 
-  Widget _tile(
-    BuildContext context,
-    IconData icon,
-    String label,
-    String route,
-  ) {
-    return Card(
-      child: ListTile(
-        leading: Icon(icon, color: InfraColors.navy),
-        title: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.push(route),
+  Widget _tile(BuildContext context, IconData icon, String label, String route) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: InfraSpacing.xs),
+      child: Card(
+        child: ListTile(
+          leading: Icon(icon, color: InfraColors.navy),
+          title: Text(label, style: InfraType.cardTitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(route),
+        ),
       ),
     );
   }
@@ -304,27 +323,27 @@ class _AppUpdateTile extends ConsumerWidget {
         ? 'Check for updates'
         : 'Version $versionLabel';
 
-    return Card(
-      child: ListTile(
-        leading: Icon(
-          Icons.system_update_alt,
-          color: hasUpdate ? InfraColors.royalBlue : InfraColors.navy,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: InfraSpacing.xs),
+      child: Card(
+        child: ListTile(
+          leading: Icon(
+            Icons.system_update_alt,
+            color: hasUpdate ? InfraColors.royalBlue : InfraColors.navy,
+          ),
+          title: const Text('App updates', style: InfraType.cardTitle),
+          subtitle: Text(subtitle),
+          trailing: checking
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Icon(
+                  hasUpdate ? Icons.download : Icons.refresh,
+                  color: hasUpdate ? InfraColors.royalBlue : null,
+                ),
+          onTap: checking ? null : () => _check(context, ref),
         ),
-        title: const Text(
-          'App updates',
-          style: TextStyle(fontWeight: FontWeight.w700),
-        ),
-        subtitle: Text(subtitle),
-        trailing: checking
-            ? const SizedBox.square(
-                dimension: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : Icon(
-                hasUpdate ? Icons.download : Icons.refresh,
-                color: hasUpdate ? InfraColors.royalBlue : null,
-              ),
-        onTap: checking ? null : () => _check(context, ref),
       ),
     );
   }

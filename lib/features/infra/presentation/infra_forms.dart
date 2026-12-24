@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/richtext/note_history.dart';
 import '../../../core/richtext/rich_text_editor.dart';
 import '../../../data/repositories/infra_repository.dart';
+import '../../../shared/components/infra_components.dart';
 import '../../../shared/models/infra_models.dart';
 import '../../../shared/widgets/access_denied_screen.dart';
 import 'widgets/expense_category_picker.dart';
@@ -87,7 +88,9 @@ class _ProjectFormScreenState extends ConsumerState<ProjectFormScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(_isEditing ? 'Edit Project' : 'Add Project')),
-      body: ListView(
+      body: ResponsiveFormArea(
+        maxWidth: 640,
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _text(_name, 'Project name', Icons.business_outlined),
@@ -163,6 +166,7 @@ class _ProjectFormScreenState extends ConsumerState<ProjectFormScreen> {
             label: Text(_isEditing ? 'Update Project' : 'Create Project'),
           ),
         ],
+        ),
       ),
     );
   }
@@ -363,7 +367,9 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(_isEditing ? 'Edit Expense' : 'Add Expense')),
-      body: ListView(
+      body: ResponsiveFormArea(
+        maxWidth: 640,
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _categoryAutocomplete(categoryCatalog),
@@ -397,6 +403,7 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
             label: Text(_isEditing ? 'Update Expense' : 'Save Expense'),
           ),
         ],
+        ),
       ),
     );
   }
@@ -678,7 +685,9 @@ class _GovtFundFormScreenState extends ConsumerState<GovtFundFormScreen> {
           _isEditing ? 'Edit Sanctioned Fund' : 'Add Sanctioned Fund',
         ),
       ),
-      body: ListView(
+      body: ResponsiveFormArea(
+        maxWidth: 640,
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _plainField(
@@ -716,6 +725,7 @@ class _GovtFundFormScreenState extends ConsumerState<GovtFundFormScreen> {
             label: Text(_isEditing ? 'Update Fund' : 'Save Fund'),
           ),
         ],
+        ),
       ),
     );
   }
@@ -865,7 +875,9 @@ class _GovtReceiptFormScreenState extends ConsumerState<GovtReceiptFormScreen> {
       appBar: AppBar(
         title: Text(_isEditing ? 'Edit Fund Receipt' : 'Add Fund Receipt'),
       ),
-      body: ListView(
+      body: ResponsiveFormArea(
+        maxWidth: 640,
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(
@@ -905,6 +917,7 @@ class _GovtReceiptFormScreenState extends ConsumerState<GovtReceiptFormScreen> {
             label: Text(_isEditing ? 'Update Receipt' : 'Save Receipt'),
           ),
         ],
+        ),
       ),
     );
   }
@@ -1048,8 +1061,11 @@ class _InvestmentFormScreenState extends ConsumerState<InvestmentFormScreen> {
       ),
       body: projectInvestorsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) =>
-            Center(child: Text('Could not load project investors: $e')),
+        error: (e, _) => ErrorStateView(
+          message: 'Could not load project investors: $e',
+          onRetry: () =>
+              ref.invalidate(projectInvestorsProvider(widget.project.id)),
+        ),
         data: (projectInvestors) {
           final visibleInvestors =
               [
@@ -1066,7 +1082,9 @@ class _InvestmentFormScreenState extends ConsumerState<InvestmentFormScreen> {
           final selectedInvestor = visibleInvestors
               .where((i) => i.id == _investorId)
               .firstOrNull;
-          return ListView(
+          return ResponsiveFormArea(
+            maxWidth: 640,
+            child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
               Row(
@@ -1129,6 +1147,7 @@ class _InvestmentFormScreenState extends ConsumerState<InvestmentFormScreen> {
                   ),
                 ),
             ],
+            ),
           );
         },
       ),

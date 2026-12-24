@@ -171,15 +171,9 @@ class AuthCard extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: InfraRadius.xlAll,
         border: Border.all(color: AuthPalette.line),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 40,
-            offset: const Offset(0, 16),
-          ),
-        ],
+        boxShadow: InfraShadows.card,
       ),
       child: child,
     );

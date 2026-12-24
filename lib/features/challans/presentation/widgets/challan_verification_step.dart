@@ -76,10 +76,7 @@ class ChallanVerificationStep extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         'Could not capture this challan',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w900,
-                          fontSize: 13,
-                        ),
+                        style: InfraType.cardTitle.copyWith(fontSize: 13),
                       ),
                     ),
                   ],

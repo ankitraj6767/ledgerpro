@@ -126,10 +126,7 @@ class _ChallanDetailScreenState extends ConsumerState<ChallanDetailScreen> {
               Expanded(
                 child: Text(
                   challan.challanNumber,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 20,
-                  ),
+                  style: InfraType.section.copyWith(fontSize: 20),
                 ),
               ),
               ChallanStatusBadge(status: challan.verificationStatus),
