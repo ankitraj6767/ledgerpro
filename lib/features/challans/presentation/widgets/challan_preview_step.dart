@@ -323,14 +323,14 @@ class _MaterialMismatchWarning extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          const Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.warning_amber_outlined,
                 size: 18,
                 color: InfraColors.orange,
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Expanded(
                 child: Text(
                   'Material differs from the portal',

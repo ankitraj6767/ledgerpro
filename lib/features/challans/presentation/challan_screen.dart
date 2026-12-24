@@ -473,8 +473,8 @@ class _ListHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 4),
+    return const Padding(
+      padding: EdgeInsets.only(top: 8, bottom: 4),
       child: Row(
         children: [
           DecoratedBox(

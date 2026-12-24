@@ -238,7 +238,7 @@ class _CustomerList extends ConsumerWidget {
               for (final entry in customers.indexed) ...[
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: SizedBox.square(
+                  leading: const SizedBox.square(
                     dimension: 44,
                     child: CircleAvatar(
                       backgroundColor: InfraColors.royalBlue.withValues(

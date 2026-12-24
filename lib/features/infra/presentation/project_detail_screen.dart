@@ -1081,7 +1081,7 @@ class _InvestorsTabState extends ConsumerState<_InvestorsTab> {
                                       summary,
                                       permissions.canManageInvestments,
                                     ),
-                                    leading: CircleAvatar(
+                                    leading: const CircleAvatar(
                                       backgroundColor: InfraColors.gold
                                           .withValues(alpha: 0.16),
                                       child: Icon(
@@ -1496,7 +1496,7 @@ class _InvestmentHistoryTile extends ConsumerWidget {
           onGeneratePdf: () =>
               _shareInvestmentPdf(context, ref, project, investment),
         ),
-        leading: CircleAvatar(
+        leading: const CircleAvatar(
           backgroundColor: InfraColors.green.withValues(alpha: 0.12),
           radius: 18,
           child: Icon(Icons.arrow_downward, color: InfraColors.green, size: 18),
@@ -1573,7 +1573,7 @@ class _ReturnHistoryTile extends ConsumerWidget {
           onGeneratePdf: () =>
               _shareReturnPdf(context, ref, project, returnEntry),
         ),
-        leading: CircleAvatar(
+        leading: const CircleAvatar(
           backgroundColor: InfraColors.red.withValues(alpha: 0.1),
           radius: 18,
           child:
